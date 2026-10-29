@@ -54,7 +54,8 @@ def load_results(results_dir):
     for path in sorted(glob.glob(os.path.join(results_dir, "*.json"))):
         with open(path) as f:
             r = json.load(f)
-        if "loss" in r:
+        # Final checkpoints only; results from partway through training are skipped
+        if "loss" in r and r.get("step") in (None, r.get("max_iters")):
             runs.append(r)
     return runs
 
