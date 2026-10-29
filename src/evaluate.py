@@ -213,15 +213,19 @@ def evaluate_checkpoint(path, args, device):
     model, ckpt = load_model(path, device)
     cfg = ckpt["config"]
     run_name = cfg["run_name"]
+    step = ckpt.get("step")
+    # Checkpoints from partway through training get their own result files
+    name = run_name if step in (None, cfg.get("max_iters")) else f"{run_name}_step{step}"
     domains = cfg["domains"]
     ctx = autocast_ctx(device)
     loader = MixedDomainLoader(args.data_dir, domains=domains,
                                block_size=model.config.block_size, device=device)
     layers = model.moe_layers()
-    print(f"\n=== {run_name} ({path}) | {'MoE' if layers else 'dense'} ===")
+    print(f"\n=== {name} ({path}) | {'MoE' if layers else 'dense'} ===")
 
     result = {
         "run_name": run_name,
+        "step": step,
         "checkpoint": path,
         "balance": cfg.get("balance", "dense") if layers else "dense",
         "scope": cfg.get("scope") if layers else None,
@@ -248,7 +252,7 @@ def evaluate_checkpoint(path, args, device):
             result[key] = float(np.nanmean(result[f"{key}_per_layer"]))
         print(f"  purity {result['purity']:.3f} | util {result['util']:.3f} | nmi {result['nmi']:.3f}")
         print("  purity per layer: " + " ".join(f"{v:.3f}" for v in result["purity_per_layer"]))
-        plot_usage(counts, domains, run_name, os.path.join(args.out_dir, f"{run_name}_usage.png"))
+        plot_usage(counts, domains, name, os.path.join(args.out_dir, f"{name}_usage.png"))
 
         if args.ablation:
             n_layers, n_experts = counts.shape[0], counts.shape[1]
@@ -271,10 +275,10 @@ def evaluate_checkpoint(path, args, device):
             result["ablation_concentration"] = float(np.nanmean(conc))
             print(f"  ablation concentration {result['ablation_concentration']:.3f} "
                   f"(1.0 = each expert's damage hits one domain, ~0.33 = spread evenly)")
-            plot_ablation(damage, domains, run_name,
-                          os.path.join(args.out_dir, f"{run_name}_ablation.png"))
+            plot_ablation(damage, domains, name,
+                          os.path.join(args.out_dir, f"{name}_ablation.png"))
 
-    out = os.path.join(args.out_dir, f"{run_name}.json")
+    out = os.path.join(args.out_dir, f"{name}.json")
     with open(out, "w") as f:
         json.dump(result, f, indent=2)
     print(f"  saved {out}")

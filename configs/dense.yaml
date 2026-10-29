@@ -4,14 +4,15 @@ data_dir: data
 out_dir: checkpoints
 domains: [stories, code, math]
 
-# Model (same size as the MoE runs, except the FFN is a single network)
+# Model (same size as the MoE runs, except the FFN is a single network as wide
+# as the 2 experts each MoE token uses, so compute per token matches)
 n_layer: 6
 n_head: 4
 n_embd: 256
 block_size: 256
 dropout: 0.0
 bias: false
-expert_hidden: 1024
+expert_hidden: 2048   # = top_k (2) x MoE expert_hidden (1024)
 n_experts: 0          # 0 = dense model
 
 # Training (keep identical across all runs)

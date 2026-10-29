@@ -16,7 +16,10 @@ Examples
       --data_dir /content/drive/MyDrive/moe-data \
       --out_dir /content/drive/MyDrive/moe-checkpoints --wandb true
 
-Output: <out_dir>/<run_name>/ckpt.pt and config.json
+Output: <out_dir>/<run_name>/
+  ckpt.pt               final checkpoint
+  ckpt_step<N>.pt       extra checkpoints at 25/50/75% of training (save_fractions)
+  config.json, samples.json
 """
 
 import argparse
@@ -24,6 +27,7 @@ import json
 import math
 import os
 import random
+import re
 import time
 from contextlib import nullcontext
 from dataclasses import fields
@@ -46,8 +50,19 @@ DEFAULTS = dict(
     per_domain=16, max_iters=5000, warmup_iters=200,
     lr=6e-4, min_lr=6e-5, weight_decay=0.1, grad_clip=1.0,
     eval_interval=500, eval_batches=20, eval_batch_size=32, log_interval=10,
+    save_fractions=[0.25, 0.5, 0.75],  # extra checkpoints; the final one is always saved
     seed=1337, device="auto", wandb=False, wandb_project="moe-specialization",
 )
+
+# PyYAML reads 1e-3 as a string (it needs a decimal point, as in 1.0e-3),
+# so values like that are converted to numbers here.
+SCI_NUMBER = re.compile(r"^[+-]?(\d+\.?\d*|\.\d+)[eE][+-]?\d+$")
+
+
+def yaml_value(value):
+    if isinstance(value, str) and SCI_NUMBER.match(value):
+        return float(value)
+    return value
 
 
 def load_config():
@@ -58,7 +73,7 @@ def load_config():
 
     cfg = dict(DEFAULTS)
     with open(args.config) as f:
-        cfg.update(yaml.safe_load(f) or {})
+        cfg.update({k: yaml_value(v) for k, v in (yaml.safe_load(f) or {}).items()})
 
     # Command-line overrides: --key value (value parsed as YAML, so 200 -> int, true -> bool)
     if len(extra) % 2 != 0:
@@ -66,7 +81,7 @@ def load_config():
     for key, value in zip(extra[::2], extra[1::2]):
         if not key.startswith("--"):
             raise SystemExit(f"Bad override {key!r}; use --key value")
-        cfg[key[2:]] = yaml.safe_load(value)
+        cfg[key[2:]] = yaml_value(yaml.safe_load(value))
     return cfg
 
 
@@ -126,9 +141,22 @@ def sample_text(model, device, ctx, max_new_tokens=80):
         idx = torch.tensor([enc.encode(prompt)], dtype=torch.long, device=device)
         with ctx:
             gen = model.generate(idx, max_new_tokens)
-        out[prompt] = enc.decode(gen[0].tolist())
+        # Ids 50257-50303 exist only because vocab_size is padded to 50304; the
+        # tokenizer cannot decode them, so they are left out of the sample.
+        out[prompt] = enc.decode([t for t in gen[0].tolist() if t < enc.n_vocab])
     model.train()
     return out
+
+
+def save_checkpoint(path, model, mcfg, cfg, step, history, minutes):
+    torch.save({
+        "model": model.state_dict(),
+        "model_config": mcfg.__dict__,
+        "config": cfg,
+        "step": step,
+        "eval_history": history,
+        "train_minutes": minutes,
+    }, path)
 
 
 # ---------------------------------------------------------------------------
@@ -175,6 +203,9 @@ def main():
     if cfg["wandb"]:
         import wandb
         wandb.init(project=cfg["wandb_project"], name=cfg["run_name"], config=cfg)
+
+    # Extra checkpoints partway through, to see when specialization appears
+    save_steps = {round(f * cfg["max_iters"]) for f in cfg["save_fractions"]} - {0, cfg["max_iters"]}
 
     t0 = time.time()
     history = []
@@ -223,26 +254,25 @@ def main():
             if cfg["wandb"]:
                 wandb.log({f"test/{k}": v for k, v in res.items() if k != "step"}, step=it)
 
+        if it + 1 in save_steps:
+            path = os.path.join(run_dir, f"ckpt_step{it + 1}.pt")
+            save_checkpoint(path, model, mcfg, cfg, it + 1, history, (time.time() - t0) / 60)
+            print(f"  saved {path}")
+
     elapsed = time.time() - t0
     print(f"Training done in {elapsed / 60:.1f} min")
+
+    # Save before generating samples, so a problem there cannot lose the run
+    ckpt_path = os.path.join(run_dir, "ckpt.pt")
+    save_checkpoint(ckpt_path, model, mcfg, cfg, cfg["max_iters"], history, elapsed / 60)
+    print(f"Saved checkpoint to {ckpt_path}")
 
     samples = sample_text(model, device, ctx)
     print("\nSample text:")
     for prompt, text in samples.items():
         print(f"\n--- prompt: {prompt!r} ---\n{text}")
-
-    ckpt_path = os.path.join(run_dir, "ckpt.pt")
-    torch.save({
-        "model": model.state_dict(),
-        "model_config": mcfg.__dict__,
-        "config": cfg,
-        "step": cfg["max_iters"],
-        "eval_history": history,
-        "train_minutes": elapsed / 60,
-    }, ckpt_path)
     with open(os.path.join(run_dir, "samples.json"), "w") as f:
         json.dump(samples, f, indent=2)
-    print(f"\nSaved checkpoint to {ckpt_path}")
 
     if cfg["wandb"]:
         wandb.finish()
