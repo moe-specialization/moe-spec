@@ -5,11 +5,6 @@ Achyuthan Sivasankar, Archi Patel, Ashik M John
 
 Code: github.com/moe-specialization/moe-spec (private; we can add the teaching team)
 
-> DRAFT. All sections are written. The ablation, per-layer and mid-training results come from
-> `results/oct28/` (PR #3). Section 6 compares against the submitted proposal (`Project_Proposal.md`).
-> Items marked `TODO (team)` need a teammate to confirm before submitting. Figures 1 to 3 are in the
-> separate ablation document, with the untrained-router and independent-routing lines added.
-
 ---
 
 ## 1. Experiments completed so far
@@ -105,6 +100,10 @@ For every expert in every layer (36 per run) we switched that one expert off by 
 
 p-values are from permutation tests. Run A has 35 experts in the correlation because one expert in layer 1 receives no tokens and has no purity.
 
+![Figure 1. Expert routing purity against damage concentration](figures/fig_ablation_vs_purity.png)
+
+*Figure 1. Each dot is one expert in one layer. Both measures are at least 1/3 by construction (dashed lines). rho is the Spearman correlation with ranks taken within each layer. "Same domain" is how often the domain an expert serves most is also the domain hurt most when it is removed (about 1/3 would be chance).*
+
 - **Routing purity predicts what an expert does in the globally balanced runs.** In D and F, experts that route mostly one domain are also the ones whose removal hurts mostly one domain, and for 83% of experts the domain they serve most is the domain hurt most when they are removed. H3 holds for these runs, and for A (74%).
 - **The result is not a layer effect.** Layer 1 experts do far more damage than others (total damage per expert 0.29 to 0.43 in layer 1, against 0.05 to 0.16 elsewhere), and layers differ in purity, so a correlation pooled over layers could come from that. Ranking inside each layer gives the same answer for A, D and F (+0.69, +0.64, +0.78).
 - **Local balancing removes the relation.** In B the correlation is +0.23 pooled and +0.07 within layers, with no sign of a relation. B's main domain matches its most-hurt domain for 53% of experts, a little above the 35% expected by chance (binomial p about 0.02), so we call the link weak and not absent. Removing a B expert also does the least damage (0.117, against 0.142 to 0.182). Its experts do close to the same thing.
@@ -193,7 +192,7 @@ The bugs we caught before training are covered in the Challenges section.
 
 **Seen.** Run B (0.01, local) has NMI 0.003. By formula, the auxiliary term at perfect balance equals the coefficient per layer, so the total is about 0.06 summed over six layers, roughly 2% of a language-modeling loss near 2.9. It is small in value, yet it was decisive, because the local loss pushes every sequence toward even expert use (3.1).
 
-**The label was off by a factor of 10.** The proposal (section 3.6, Proposed Techniques) says "We use weak α = 1e-3 and strong α = 1e-2", and its run table (5.1) says the same: B weak local, C strong local, D weak global, E strong global. So the 0.01 we call "weak" is the proposal's strong value, our B and D are the proposal's C and E, and our configured 0.1 is 10x the proposal's strong. The proposal's weak value was never run. The Oct 28 update described 0.01 as "10x the proposal", which is only true against the weak value. `TODO (team): Archi set up the configs, so Archi to say whether the factor of 10 was deliberate.` `Project_Proposal.md` is not in the repo, and we could add it under `docs/` so this can be cited.
+**The label was off by a factor of 10.** The proposal (section 3.6, Proposed Techniques) says "We use weak α = 1e-3 and strong α = 1e-2", and its run table (5.1) says the same: B weak local, C strong local, D weak global, E strong global. So the 0.01 we call "weak" is the proposal's strong value, our B and D are the proposal's C and E, and our configured 0.1 is 10x the proposal's strong. The proposal's weak value was never run. The Oct 28 update described 0.01 as "10x the proposal", which is only true against the weak value. Whether the factor of 10 was deliberate is not recorded.
 
 **What it changes.** Our headline result (local scope erases specialization) is measured at the proposal's strong setting only. We do not know whether it survives the proposal's weak setting. Rerunning B and D at 0.001 is the first experiment in section 7 (experiment 5).
 
@@ -240,6 +239,10 @@ The loss-free bias method (F) came out about equal to the auxiliary loss at glob
 
 The dense baseline's loss goes from 3.762 to 2.965 over the same steps, so the MoE gap to dense is already there at 25% (0.07 to 0.09).
 
+![Figure 3. Routing purity and test loss during training](figures/fig_over_training.png)
+
+*Figure 3. Left: routing purity at 25/50/75/100% of training (dotted: untrained router; dashed: independent-routing floor). Right: mean test loss over the three domains; the dense baseline is the gray line.*
+
 **What it adds.** B is below the untrained level (0.389) from the first checkpoint, so local balancing seems to prevent specialization and not to erase it later. This answers experiment 6a in section 7.
 
 **Caveats.** One seed. We have nothing earlier than 25% of training, so we cannot say how fast routing specializes, only that it is mostly done by then. Earlier checkpoints are in section 7.
@@ -247,6 +250,10 @@ The dense baseline's loss goes from 3.762 to 2.965 over the same steps, so the M
 ### 4.7 The last layer specializes most and layer 5 least
 
 **Seen.** Purity by layer (layers 1 to 6): D 0.50, 0.52, 0.56, 0.55, 0.46, 0.66. F 0.52, 0.54, 0.52, 0.56, 0.44, 0.73. A 0.47, 0.55, 0.54, 0.54, 0.43, 0.50. B stays at 0.35 to 0.37 in every layer. Averaged over the three untrained seeds, purity is 0.37 to 0.40 in every layer, with no clear trend.
+
+![Figure 2. Routing purity per layer](figures/fig_purity_by_layer.png)
+
+*Figure 2. Routing purity in each of the 6 MoE layers. Dotted: untrained router; dashed: independent-routing floor.*
 
 **What it says.** The proposal's H2 expected specialization to increase with depth, and the data show a mixed picture (6.2). Measured from the untrained level, the gain in layer 6 is +0.26 (D) and +0.33 (F), and in layer 5 only +0.07 and +0.05. Specialization does not simply grow with depth. In A, the last layer is where the collapse happened (4.1), and its purity there (0.50) is not the highest.
 
@@ -274,7 +281,7 @@ When we tried to re-run the expert ablation on Nov 11, we found that the results
 - `evaluate.py` needs the `*_train.bin` files even though it only evaluates on test data, because the data loader opens both splits. That is about 114 MB of extra download for anyone reproducing a result.
 - The README and `configs/README.md` list five runs, while the repo has seven configs (C and E were added later). The Colab notebook also still describes C and E as "add later".
 
-`TODO (team): Archi set up the Drive folders, so Archi to confirm why they only contain config.json. We think the Colab runs on Oct 25 and 26 started and did not finish, and the real runs moved to the cluster, but we have not confirmed that.`
+Why the Drive checkpoint folders only contain `config.json` is not recorded. We think the Colab runs on Oct 25 and 26 started and did not finish, and the real runs moved to the cluster, but we have not confirmed that.
 
 **What we are doing about it.** We added a script (`scripts/run_ablation.sh`) that checks every input exists before starting, so a missing file fails in seconds and not after a long job. We want results JSONs committed to `results/` as soon as they are produced, so the numbers in a report can be traced to files in the repo.
 
@@ -295,10 +302,10 @@ The original design is our submitted proposal (`Project_Proposal.md`, Oct 14). B
 
 | # | Original (proposal) | Now | Why, and status |
 |---|---|---|---|
-| 1 | Auxiliary strength: weak 1e-3 and strong 1e-2 (section 3.6, and the run table in 5.1: B weak local, C strong local, D weak global, E strong global) | B and D ran at 0.01, which is the proposal's strong value. The configs label 0.01 "weak" and 0.1 "strong", so C and E (0.1) are above the proposal's grid. | Our B and D are the proposal's C and E. The proposal's weak runs have not been run (4.3). `TODO (team): Archi set up the configs, so Archi to say whether the factor of 10 was deliberate.` |
+| 1 | Auxiliary strength: weak 1e-3 and strong 1e-2 (section 3.6, and the run table in 5.1: B weak local, C strong local, D weak global, E strong global) | B and D ran at 0.01, which is the proposal's strong value. The configs label 0.01 "weak" and 0.1 "strong", so C and E (0.1) are above the proposal's grid. | Our B and D are the proposal's C and E. The proposal's weak runs have not been run (4.3). Whether the factor of 10 was deliberate is not recorded. |
 | 2 | Grid A to F plus dense, with 3 seeds for B to F and 2 for A and dense (5.1) | Dense, A, B, D and F, one seed each. C and E were never run. | The proposal puts "full grid with seeds" at the Nov 11 milestone, so this is behind plan. Seeds and the 0.001 runs are section 7. |
-| 3 | Training budget about 250M tokens per run, "to be set after a pilot" (3.5) | 5,000 steps, 61M tokens (48 sequences of 256 tokens per step) | Runs take about 4 minutes, so compute did not force this. We have no record of the pilot or of why 61M was chosen. A run at the proposal's budget would take about 16 minutes (assumes linear scaling). `TODO (team): confirm how the 5,000-step budget was set.` |
-| 4 | Context length 512 (3.4) | 256 in every config | `TODO (team): confirm why.` The effect on parameters is tiny (33.4M total and about 21M active, against the proposal's estimates of about 30M and 15M). |
+| 3 | Training budget about 250M tokens per run, "to be set after a pilot" (3.5) | 5,000 steps, 61M tokens (48 sequences of 256 tokens per step) | Runs take about 4 minutes, so compute did not force this. We have no record of the pilot or of why 61M was chosen. A run at the proposal's budget would take about 16 minutes (assumes linear scaling). |
+| 4 | Context length 512 (3.4) | 256 in every config | The reason is not recorded. The effect on parameters is tiny (33.4M total and about 21M active, against the proposal's estimates of about 30M and 15M). |
 | 5 | Noise floor from a WikiText-103 control (B, D and F, one seed) and a label-permutation test (3.5, 4.2, 4.7) | Neither is done. We added two floors the proposal did not plan: independent routing (0.334 to 0.337) and an untrained router (0.389). | The untrained floor was a finding (4.4). The proposal's validity rule says specialization only counts once it clearly exceeds the WikiText and permutation baselines, so those two remain open. The permutation needs per-sequence routing counts, which `evaluate.py` does not save (3.4). |
 | 6 | Purity reported unweighted and load-weighted (4.3). Damage concentration read as "about 0.33 = diffuse damage" (4.3). | Load-weighted purity was missing from the Oct 28 update and was added on Nov 11. We stopped using run-level concentration as evidence. | Load-weighted purity changed A from 0.504 to 0.478 (4.1). Concentration has 1/3 as its minimum and about 0.6 for noise, so the proposal's reading was wrong (2.2). |
 | 7 | Metrics also include a max-load ratio, token-level routing for shared tokens (H(E given token) against H(E given token and domain)), shifted-mix test sets, and a zeroing ablation as a check on rerouting (4.1, 4.3, 4.4) | Not implemented. Only the router-masking (rerouting) ablation exists. | The token-level analysis is what would explain the layer pattern in 4.7 (experiment 8). The rest are lower priority. |
@@ -362,4 +369,4 @@ Costs are training time on one A100. They come from the Oct 28 run times (about 
 2. Experiments 1, 2c, 5 and 6b need cluster time. By the estimates above they come to about 80 minutes of A100 time in total (32 + 13 + 18 + 17), not counting the extra seeds of C and E (about 17 min), seeds of the 0.001 runs, or experiment 4's longer run (about 16 min). Experiment 8 needs the final checkpoints and a small change to `evaluate.py`, and no training.
 3. The strength sweep (experiment 5) is the one that could change our headline result, so it goes first. If time before the final deadline is short, run the two 0.001 runs (about 9 min) and then the seeds. The proposal's timeline puts the final report on Dec 1.
 
-Proposed owners: Achyuthan takes the 0.001 runs of B and D and the extra seeds on NYU Torch, and Archi takes the WikiText control (2c). `TODO (team): Archi to confirm, and assign owners for 2a, 4, 6b, 8 and 9.`
+Proposed owners: Achyuthan takes the 0.001 runs of B and D and the extra seeds on NYU Torch, and Archi takes the WikiText control (2c). Archi has not yet confirmed the WikiText control, and experiments 2a, 4, 6b, 8 and 9 have no owner yet.
