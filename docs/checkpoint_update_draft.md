@@ -6,8 +6,9 @@ Achyuthan Sivasankar, Archi Patel, Ashik M John
 Code: github.com/moe-specialization/moe-spec (private; we can add the teaching team)
 
 > DRAFT. All sections are written. The ablation, per-layer and mid-training results come from
-> `results/oct28/` (PR #3). Items marked `TODO (team)` need a teammate to confirm before submitting.
-> Figures 1 to 3 are in the separate ablation document and still need the 0.389 line (see 2.1).
+> `results/oct28/` (PR #3). Section 6 compares against the submitted proposal (`Project_Proposal.md`).
+> Items marked `TODO (team)` need a teammate to confirm before submitting. Figures 1 to 3 are in the
+> separate ablation document, with the untrained-router and independent-routing lines added.
 
 ---
 
@@ -62,7 +63,7 @@ Before the real runs we tested the pipeline on synthetic data where each domain 
 
 ### Configured but not yet run
 
-- **Runs C and E** (strong auxiliary loss, 0.1, local and global scope) have config files in the repo but no results to report. Our current list of next experiments treats them as not yet run. `TODO (team): confirm neither has been run since Oct 28; if one has, add its row above.`
+- **Runs C and E** (strong auxiliary loss, 0.1, local and global scope) have config files in the repo and were never run. Only dense, A, B, D and F exist (NYU Torch, Oct 28). They are above the proposal's strength grid (6.1, row 1).
 - **Mid-training checkpoints** at 25/50/75% of training are saved by every run and have now been evaluated (4.6). Nothing earlier than 25% was saved.
 
 ---
@@ -82,10 +83,11 @@ Runs B, D and F change one thing at a time. B and D use the same auxiliary loss 
 | D | aux 0.01, global | 0.542 | 0.540 | 0.999 | 0.151 | 2.871 |
 | F | bias, global | 0.551 | 0.551 | 1.000 | 0.169 | 2.865 |
 
-- **Scope matters far more than method.** Changing scope from global to local (D to B) drops purity from 0.542 to 0.362 and NMI from 0.151 to 0.003. Changing the method at global scope (D to F) moves purity by 0.010. This matches Falke et al. (2026).
+- **Scope matters far more than method.** Changing scope from global to local (D to B) drops purity from 0.542 to 0.362 and NMI from 0.151 to 0.003. Changing the method at global scope (D to F) moves purity by 0.010. This matches Falke et al. (2026) and the proposal's H1.
 - **Two floors.** If routing ignored the token, purity would be 0.334 to 0.337 (a teammate's simulation from each run's expert loads and token counts). An untrained router with random weights reaches about 0.389 (4.4), because the domains use different tokens. We use 0.389 as the reference. A, D and F are well above it, and B (0.362) is below it, in every layer (3.1, 4.4).
 - **Load weighting.** It changes nothing for the balanced runs and lowers A from 0.504 to 0.478. The ordering D, F > A > B holds, and A's gap to D and F is larger than the unweighted numbers showed (4.2).
-- **Figures.** Figures 1 to 3 in the ablation document draw a dashed line at the independent-routing floor (0.334 to 0.337) and call it chance. They need a second line at 0.389, with the first one captioned as the independent-routing floor. `TODO (team): redraw before the final PDF.`
+- **Strength.** B and D ran at 0.01, which is the proposal's strong value (weak 1e-3, strong 1e-2), although our configs label it weak. So B and D are the proposal's C and E, and the B against D gap may partly reflect a strong penalty and not local scope alone (4.3).
+- **Figures.** Figures 1 to 3 in the ablation document show both reference levels: the untrained router (0.389, dotted) and the independent-routing floor (dashed).
 
 ### 2.2 Expert ablation: does routing predict function? (H3)
 
@@ -107,7 +109,7 @@ p-values are from permutation tests. Run A has 35 experts in the correlation bec
 - **The result is not a layer effect.** Layer 1 experts do far more damage than others (total damage per expert 0.29 to 0.43 in layer 1, against 0.05 to 0.16 elsewhere), and layers differ in purity, so a correlation pooled over layers could come from that. Ranking inside each layer gives the same answer for A, D and F (+0.69, +0.64, +0.78).
 - **Local balancing removes the relation.** In B the correlation is +0.23 pooled and +0.07 within layers, with no sign of a relation. B's main domain matches its most-hurt domain for 53% of experts, a little above the 35% expected by chance (binomial p about 0.02), so we call the link weak and not absent. Removing a B expert also does the least damage (0.117, against 0.142 to 0.182). Its experts do close to the same thing.
 
-**What we do not claim.** Damage concentration has a minimum of 1/3 but its value for noise is not 1/3. The largest share of three random positive numbers averages about 0.57 to 0.61 in a simulation, so the concentrations of A, D and F (0.65 to 0.69) are only modestly above a noise-like level and B's 0.518 is below it. We therefore do not read B's concentration as evidence of hidden domain-specific function. The correlation and the same-domain match are the evidence we use.
+**What we do not claim.** Damage concentration has a minimum of 1/3 but its value for noise is not 1/3. The largest share of three random positive numbers averages about 0.57 to 0.61 in a simulation, so the concentrations of A, D and F (0.65 to 0.69) are only modestly above a noise-like level and B's 0.518 is below it. (Our proposal's metric table read about 0.33 as diffuse damage. That is the minimum, not a noise level.) We therefore do not read B's concentration as evidence of hidden domain-specific function. The correlation and the same-domain match are the evidence we use.
 
 **Limits.** One seed per run. The ablation uses 10 test batches per domain (about 82k tokens per domain), so small damage values are noisy (4.6% to 5.6% of damage entries in A, D and F are negative). The independent-routing floor treats tokens as independent, and tokens from the same document are not, so that floor is a little higher than shown.
 
@@ -191,7 +193,7 @@ The bugs we caught before training are covered in the Challenges section.
 
 **Seen.** Run B (0.01, local) has NMI 0.003. By formula, the auxiliary term at perfect balance equals the coefficient per layer, so the total is about 0.06 summed over six layers, roughly 2% of a language-modeling loss near 2.9. It is small in value, yet it was decisive, because the local loss pushes every sequence toward even expert use (3.1).
 
-**The label was off by a factor of 10.** The proposal's method section says "We use weak α = 1e-3 and strong α = 1e-2", and its run table says the same (B weak 1e-3, C strong 1e-2). So the 0.01 we call "weak" is the proposal's strong value, and our 0.1 is 10x the proposal's strong. The proposal's weak value was never run. The Oct 28 update described 0.01 as "10x the proposal", which is only true against the weak value. `TODO (team): cite the file and commit for Project_Proposal.md, which is not in the repo. Also confirm whether the move to 0.01 and 0.1 was deliberate.`
+**The label was off by a factor of 10.** The proposal (section 3.6, Proposed Techniques) says "We use weak α = 1e-3 and strong α = 1e-2", and its run table (5.1) says the same: B weak local, C strong local, D weak global, E strong global. So the 0.01 we call "weak" is the proposal's strong value, our B and D are the proposal's C and E, and our configured 0.1 is 10x the proposal's strong. The proposal's weak value was never run. The Oct 28 update described 0.01 as "10x the proposal", which is only true against the weak value. `TODO (team): Archi set up the configs, so Archi to say whether the factor of 10 was deliberate.` `Project_Proposal.md` is not in the repo, and we could add it under `docs/` so this can be cited.
 
 **What it changes.** Our headline result (local scope erases specialization) is measured at the proposal's strong setting only. We do not know whether it survives the proposal's weak setting. Rerunning B and D at 0.001 is the first experiment in section 7 (experiment 5).
 
@@ -223,9 +225,9 @@ This is a finding from our own checks since Oct 28, not from the training runs.
 
 The loss-free bias method (F) came out about equal to the auxiliary loss at global scope (D): purity 0.551 vs 0.542, NMI 0.169 vs 0.151, mean loss 2.865 vs 2.871. This is consistent with Falke et al. (2026) that method matters less than scope. The gaps are small and rest on one seed.
 
-### 4.6 Specialization is set by 25% of training
+### 4.6 Specialization is set by 25% of training, as the proposal expected
 
-**Expected.** We expected purity to grow over training, and added the 25/50/75% checkpoints to see when.
+**Expected.** The proposal (5.1) expected routing metrics to settle after about a quarter to a third of training, as in the Falke et al. testbed, and planned the 25/50/75% checkpoints to track it. This is a result that matched our expectations.
 
 **Seen.** Purity is nearly flat from the first checkpoint, while test loss keeps falling.
 
@@ -238,7 +240,7 @@ The loss-free bias method (F) came out about equal to the auxiliary loss at glob
 
 The dense baseline's loss goes from 3.762 to 2.965 over the same steps, so the MoE gap to dense is already there at 25% (0.07 to 0.09).
 
-**What it changes.** B is below the untrained level (0.389) from the first checkpoint, so local balancing seems to prevent specialization and not to erase it later. This answers experiment 6 in our plan.
+**What it adds.** B is below the untrained level (0.389) from the first checkpoint, so local balancing seems to prevent specialization and not to erase it later. This answers experiment 6a in section 7.
 
 **Caveats.** One seed. We have nothing earlier than 25% of training, so we cannot say how fast routing specializes, only that it is mostly done by then. Earlier checkpoints are in section 7.
 
@@ -246,7 +248,7 @@ The dense baseline's loss goes from 3.762 to 2.965 over the same steps, so the M
 
 **Seen.** Purity by layer (layers 1 to 6): D 0.50, 0.52, 0.56, 0.55, 0.46, 0.66. F 0.52, 0.54, 0.52, 0.56, 0.44, 0.73. A 0.47, 0.55, 0.54, 0.54, 0.43, 0.50. B stays at 0.35 to 0.37 in every layer. Averaged over the three untrained seeds, purity is 0.37 to 0.40 in every layer, with no clear trend.
 
-**What it says.** Measured from the untrained level, the gain in layer 6 is +0.26 (D) and +0.33 (F), and in layer 5 only +0.07 and +0.05. Specialization does not simply grow with depth. In A, the last layer is where the collapse happened (4.1), and its purity there (0.50) is not the highest.
+**What it says.** The proposal's H2 expected specialization to increase with depth, and the data show a mixed picture (6.2). Measured from the untrained level, the gain in layer 6 is +0.26 (D) and +0.33 (F), and in layer 5 only +0.07 and +0.05. Specialization does not simply grow with depth. In A, the last layer is where the collapse happened (4.1), and its purity there (0.50) is not the highest.
 
 **Caveats.** One seed per run, and three untrained seeds for the floor. We have not looked at why layer 5 is lowest.
 
@@ -272,7 +274,7 @@ When we tried to re-run the expert ablation on Nov 11, we found that the results
 - `evaluate.py` needs the `*_train.bin` files even though it only evaluates on test data, because the data loader opens both splits. That is about 114 MB of extra download for anyone reproducing a result.
 - The README and `configs/README.md` list five runs, while the repo has seven configs (C and E were added later). The Colab notebook also still describes C and E as "add later".
 
-`TODO (team): confirm why the Drive checkpoint folders only contain config.json. We think the Colab runs on Oct 25 and 26 started and did not finish, and the real runs moved to the cluster, but we have not confirmed that.`
+`TODO (team): Archi set up the Drive folders, so Archi to confirm why they only contain config.json. We think the Colab runs on Oct 25 and 26 started and did not finish, and the real runs moved to the cluster, but we have not confirmed that.`
 
 **What we are doing about it.** We added a script (`scripts/run_ablation.sh`) that checks every input exists before starting, so a missing file fails in seconds and not after a long job. We want results JSONs committed to `results/` as soon as they are produced, so the numbers in a report can be traced to files in the repo.
 
@@ -283,43 +285,49 @@ When we tried to re-run the expert ablation on Nov 11, we found that the results
 
 ### 5.4 Compute
 
-The notebook was written for Colab (a free T4 GPU, data on Drive). The runs we report were trained on NYU Torch, one A100 each, at 2 to 5 minutes per run, so compute is not what limits us. The grid with several seeds is cheap to run.
+The notebook was written for Colab (a free T4 GPU, data on Drive). The runs we report were trained on NYU Torch, one A100 each, at 2 to 5 minutes per run, so compute is not what limits us. The proposal budgeted about 250M tokens and 2 to 3 GPU-hours per run. We trained on 61M tokens in about 4 minutes, so the planned grid with seeds is cheap to run, and a run at the proposal's token budget would take about 16 minutes (assumes linear scaling). Why we chose 5,000 steps is not recorded (6.1, row 3).
 
 ## 6. Changes made to the original design
 
-The original design is "Idea 1" in our Topic & Problem Framing doc. Below, "original" means that doc and "now" means the repo and the Oct 28 update.
+The original design is our submitted proposal (`Project_Proposal.md`, Oct 14). Below, "original" means the proposal and "now" means the repo and the Oct 28 runs. The proposal itself had already narrowed our earlier Topic & Problem Framing doc: it made balancing scope the main independent variable, fixed 6 experts with top-2, and replaced the framing doc's hypotheses with H1 to H3 (6.2).
 
-### 6.1 Changes, with what triggered each
+### 6.1 Where what we did differs from the proposal
 
-| # | Original | Now | Triggered by |
+| # | Original (proposal) | Now | Why, and status |
 |---|---|---|---|
-| 1 | The study varies balancing **method**, **strength** and **data variety** (hypotheses 1 to 3). The range of tokens over which balance is measured (**scope**) is something to "hold fixed", because Qiu et al. (2025) show it changes specialization a lot. | **Scope** (local vs global) is the main variable, tested against method. The aim is to reproduce Falke et al. (2026): scope matters more than method. | Literature. The proposal already flagged scope as a hidden variable, and our own results (B vs D) back its importance. `TODO (team): say when and why Falke et al. became the anchor.` |
-| 2 | 8 experts, top-2 | 6 experts, top-2 (33.4M parameters, inside the planned 30 to 60M) | The config comment gives the reason: 3 domains x 2 experts per token. `TODO (team): confirm.` |
-| 3 | Dense baseline not specified | Dense feed-forward width 2048, so compute per token matches the MoE runs (section 5.1) | A bug found in pre-training tests. The first dense config had half the compute. |
-| 4 | Math data: GSM8K **or** MathQA | GSM8K **plus** OpenWebMath | GSM8K has only about 1 to 2M tokens, and each domain needs 20M. `prepare.py` fills the rest from OpenWebMath. |
-| 5 | WikiText-103 as a single-domain control | WikiText is prepared as a fourth domain. A control with no real domain structure (WikiText split into pseudo-domains) is planned. | Listed in the next steps of our Oct 28 update: a control with no real domain structure. `TODO (team): confirm the reason.` |
-| 6 | Compute: a few GPU-hours per run, 12 to 16 runs | 2 to 5 minutes per run on one A100, 5 runs reported, 2 more configured (C and E) | The model and schedule turned out cheap (5,000 steps, 61M tokens). A multi-seed grid is now realistic. |
-| 7 | No intermediate checkpoints | Checkpoints saved at 25, 50 and 75% of training | New question: when does specialization appear. Evaluated now: purity is set by 25% of training (4.6). |
-| 8 | Balancing strength: weak 1e-3 and strong 1e-2 (`Project_Proposal.md`, method section and run table) | Weak 0.01 and strong 0.1 in the configs, with C and E configured for strong. Only 0.01 has been run. | Both values are 10x the proposal's. Our "weak" is the proposal's strong, and the proposal's weak was never run (4.3). `TODO (team): cite the file and commit for the proposal, which is not in the repo, and say whether the change was deliberate.` The framing doc we reviewed gives no number. |
-| 9 | Specialization measured by mutual information, purity, ablation damage, similarity between expert outputs, load-balance measures and perplexity by domain | Implemented: normalized MI, purity, ablation damage, utilization and per-domain loss. Added: load-weighted purity and an untrained-router floor (both done). Utilization is now reported per layer. **Not implemented: similarity between expert outputs.** | Sections 4.1, 4.4 and 3.4 for the additions. `TODO (team): confirm the output-similarity measure was dropped on purpose.` |
-| 10 | Model "written from scratch" | Adapted from nanoGPT, with the MoE layer and balancing rules written by us | Reuse of a tested transformer so our effort goes into the routing code. |
+| 1 | Auxiliary strength: weak 1e-3 and strong 1e-2 (section 3.6, and the run table in 5.1: B weak local, C strong local, D weak global, E strong global) | B and D ran at 0.01, which is the proposal's strong value. The configs label 0.01 "weak" and 0.1 "strong", so C and E (0.1) are above the proposal's grid. | Our B and D are the proposal's C and E. The proposal's weak runs have not been run (4.3). `TODO (team): Archi set up the configs, so Archi to say whether the factor of 10 was deliberate.` |
+| 2 | Grid A to F plus dense, with 3 seeds for B to F and 2 for A and dense (5.1) | Dense, A, B, D and F, one seed each. C and E were never run. | The proposal puts "full grid with seeds" at the Nov 11 milestone, so this is behind plan. Seeds and the 0.001 runs are section 7. |
+| 3 | Training budget about 250M tokens per run, "to be set after a pilot" (3.5) | 5,000 steps, 61M tokens (48 sequences of 256 tokens per step) | Runs take about 4 minutes, so compute did not force this. We have no record of the pilot or of why 61M was chosen. A run at the proposal's budget would take about 16 minutes (assumes linear scaling). `TODO (team): confirm how the 5,000-step budget was set.` |
+| 4 | Context length 512 (3.4) | 256 in every config | `TODO (team): confirm why.` The effect on parameters is tiny (33.4M total and about 21M active, against the proposal's estimates of about 30M and 15M). |
+| 5 | Noise floor from a WikiText-103 control (B, D and F, one seed) and a label-permutation test (3.5, 4.2, 4.7) | Neither is done. We added two floors the proposal did not plan: independent routing (0.334 to 0.337) and an untrained router (0.389). | The untrained floor was a finding (4.4). The proposal's validity rule says specialization only counts once it clearly exceeds the WikiText and permutation baselines, so those two remain open. The permutation needs per-sequence routing counts, which `evaluate.py` does not save (3.4). |
+| 6 | Purity reported unweighted and load-weighted (4.3). Damage concentration read as "about 0.33 = diffuse damage" (4.3). | Load-weighted purity was missing from the Oct 28 update and was added on Nov 11. We stopped using run-level concentration as evidence. | Load-weighted purity changed A from 0.504 to 0.478 (4.1). Concentration has 1/3 as its minimum and about 0.6 for noise, so the proposal's reading was wrong (2.2). |
+| 7 | Metrics also include a max-load ratio, token-level routing for shared tokens (H(E given token) against H(E given token and domain)), shifted-mix test sets, and a zeroing ablation as a check on rerouting (4.1, 4.3, 4.4) | Not implemented. Only the router-masking (rerouting) ablation exists. | The token-level analysis is what would explain the layer pattern in 4.7 (experiment 8). The rest are lower priority. |
+| 8 | Run A "must collapse" as a check that the metrics work (4.7) | A partly collapsed: one layer at utilization 0.59, one dead expert in another layer, and an overall average that looked healthy (0.863) | The check worked, but the average alone hid it (4.1). Utilization is now reported per layer. |
+| 9 | Expert-output similarity (CKA) is a stretch goal, and part of the follow-up only if purity is high but ablation damage is diffuse (3.2, section 6 decision point 2) | Not implemented | That condition did not arise: H3 held for A, D and F (6.2). We treat CKA as dropped unless time allows. |
+| 10 | Replication arm on multilingual Wikipedia, scope sweep, 12 experts, OLMoE check (stretch, 3.2) | Not started | Stretch goals. The replication arm was also the proposal's first check for a pipeline bug. We have not needed it, because global scope beat local scope as the literature predicts. |
 
-### 6.2 What happened to the original hypotheses
+Things the proposal planned that we did as planned: 6 experts with top-2 and no token dropping (3.4), a dense baseline matched to active compute with hidden width 2048 (3.4; our first config used 1024, a bug we fixed, 5.1), checkpoints at 25/50/75/100% (5.1, added by PR #1), CodeParrot as the fallback for The Stack and GSM8K plus OpenWebMath for math (3.5), and one domain per sequence with all domains in every batch (3.5).
 
-| Original hypothesis | Where it stands | Evidence |
+### 6.2 What happened to the proposal's hypotheses
+
+| Proposal hypothesis | Where it stands | Evidence |
 |---|---|---|
-| **H1** At equal balance, auxiliary loss gives less specialized experts than the bias method. | **Direction matches, too small to call.** Both global runs are balanced equally (utilization 0.999 and 1.000). Purity is 0.542 (aux) vs 0.551 (bias) and NMI 0.151 vs 0.169. | One seed each. The gap is far smaller than the scope effect. |
-| **H2** Balancing is nearly free on one kind of data, and strong balancing hurts routing-to-domain alignment on a mixture. | **Not tested.** Every run so far uses the three-domain mixture. There is no single-domain control run and no config for one. | None yet. |
-| **H3** More specialized models show concentrated damage when one expert is removed. | **Supported for the globally balanced runs, not for local balancing.** Across experts, routing purity predicts which domain is hurt when the expert is removed: rho +0.85 (F), +0.79 (D), +0.67 (A) and only +0.23 (B, p = 0.18). The match between main routed domain and most-hurt domain is 83% (F, D), 74% (A) and 53% (B), against about 34% by chance. | Section 2.2. The result holds within each layer for A, D and F (+0.69, +0.64, +0.78) and not for B (+0.07). One seed, 10 test batches per domain. The more specialized models (D, F) have somewhat higher damage concentration (0.686 and 0.687 vs 0.653 for A and 0.518 for B), but concentration is not a clean measure (2.2), so we rest H3 on the per-expert correlation. |
-| **New: scope matters more than method** (from Falke et al.) | **Supported, one seed, at one strength.** Same loss and strength, only scope differs: purity 0.362 vs 0.542, NMI 0.003 vs 0.151. The ablation agrees: B's experts are close to interchangeable (2.2). | Runs B and D. Local balancing leaves routing at or below an untrained router (4.4) and is at that level from 25% of training (4.6). The strength is the proposal's strong value (4.3), and the proposal's weak value is untested. |
+| **H1 (Q1)** Global scope gives substantially higher purity than local scope at similar utilization. Method (D against F) matters much less than scope. Absolute purity is lower than in script-separated domains. | **Supported, one seed, at one strength.** Purity 0.542 (D, global) against 0.362 (B, local) at the same utilization (0.999). D against F moves purity by 0.010. | Runs B, D, F (2.1). Local balancing leaves routing below an untrained router (4.4) and at that level from the first checkpoint (4.6). The strength is the proposal's strong value (4.3), so the proposal's weak setting is untested. We cannot check "lower than script-separated domains" without the replication arm. |
+| **H2 (Q2)** Specialization increases with depth. Local balancing costs the most purity in the later layers. | **Mixed.** In D and F the last layer is the most specialized (0.66, 0.73), but layer 5 is the least (0.46, 0.43), so the rise is not steady. The global-minus-local gap (D minus B) is largest in layer 6 (0.30) and smallest in layer 5 (0.10), with layers 3 and 4 at about 0.20. | Section 4.7. One seed. In A the last layer is where the collapse happened (4.1). |
+| **H3 (Q3)** Damage concentration correlates with routing purity. Global-scope models show "one domain hurt a lot", and local-scope models "everything hurt a little". | **Supported for the globally balanced runs, and for A. In B the relation disappears.** Within each layer, rho is +0.78 (F), +0.64 (D), +0.69 (A) and +0.07 (B, p = 0.73). Main routed domain equals most-hurt domain for 83% (F, D), 74% (A) and 53% (B), against about 34% by chance. | Section 2.2. One seed, 10 test batches per domain. We rest H3 on the per-expert correlation and the domain match, not on run-level concentration (2.2). |
 
-### 6.3 What the changes say about how we are working
+### 6.3 Where we stand against the proposal's Nov 11 milestone
 
-Most of the changes came from something we checked, not from trying another model: the dense bug (5.1), the purity floor (4.4), the hidden collapse in run A (4.1), the strength labels (4.3) and the cost of runs (6.1, row 6). The framing change in row 1 is the largest. It turned a variable we meant to hold fixed into the main result. H3 now has a result. H2 is still untested, and the proposal's weak auxiliary strength has not been run. Section 7 covers both.
+The proposal's milestone for today is "full grid with seeds, WikiText control, per-layer and ablation analysis, first answers to Q1 to Q3".
+
+- **Done:** per-layer analysis, expert ablation, first answers to Q1 to Q3 (6.2), mid-training evaluation, and load-weighted purity.
+- **Not done:** seeds, runs C and E, the WikiText control and the label-permutation test. These are the main gap, and section 7 puts them first, together with the proposal's weak strength.
+
+Most of our changes since Oct 28 came from checking a number against what it should be under no effect, and not from trying another model: the dense bug (5.1), the purity floor (4.4), the hidden collapse in run A (4.1), the strength labels (4.3) and the concentration floor (2.2). Against the proposal's own iteration plan (its section 6): decision point 1 (no specialization above the noise floor) cannot be settled until the WikiText and permutation baselines exist, although A, D and F are well above the untrained floor. Point 2 (purity high but damage diffuse) did not arise. Point 4 (D and F differ) did not arise either, since they are 0.010 apart. Point 6 (early against late layers, using token-level routing) is open and is what would explain 4.7.
 
 ## 7. Next experiments
 
-Each experiment below follows from something we found, and each says what result would change our mind. We are not planning new architectures or new balancing methods. The open questions are about whether the results we already have are solid, whether they survive the proposal's own weak auxiliary strength, and the original hypothesis (H2) we have not tested. Experiments 2b, 3, 6a and 7 are done since the Oct 28 update, and their rows say where.
+Each experiment below follows from something we found, and each says what result would change our mind. We are not planning new architectures or new balancing methods. The open questions are about whether the results we already have are solid, whether they survive the proposal's own weak auxiliary strength, and the parts of the proposal's plan we have not done: seeds, the WikiText control and the label-permutation test. Experiments 2b, 3, 6a and 7 are done since the Oct 28 update, and their rows say where.
 
 Costs are training time on one A100. They come from the Oct 28 run times (about 4.3 minutes per MoE run, 2.2 for dense). Runs C and E have not been run, so their time is assumed to be like B and D.
 
@@ -327,31 +335,31 @@ Costs are training time on one A100. They come from the Oct 28 run times (about 
 
 | # | Experiment | Why (finding) | Cost | What would change our mind |
 |---|---|---|---|---|
-| 1 | **Three seeds per configuration.** Add seeds for dense, A, B, D, F and the new C and E, with mean and spread in every table and plot. | One seed per run (5.3). The B vs D loss pattern (3.2) and F vs D (H1) are small gaps. | About 38 min for two extra seeds of the five reported runs, about 56 min if C and E are included. | If the B vs D purity gap (0.18 on one seed) is not clearly larger than the seed-to-seed spread, the scope result is not established. If the loss gaps between MoE runs fall inside the spread, we drop 3.2. |
-| 2 | **Noise floors.** (a) A label-permutation baseline that shuffles whole sequences. (b) A load-weighted purity. (c) A trained router on data with no domain structure (WikiText split at random into three pseudo-domains). | The floors we have are from independent routing (0.334 to 0.337) and untrained weights (0.389, 4.4). Purity ignores load (3.4). | **(b) done:** A 0.504 to 0.478, others unchanged (2.1). **(a)** cannot come from the saved counts, which are already summed over sequences. It needs `evaluate.py` to log counts per sequence and a re-evaluation of the checkpoints, with no retraining and a few minutes of GPU. **(c)** is one run of about 4 min, plus a small data-prep change to split WikiText into pseudo-domains. | If a trained router on pseudo-domains scores purity near 0.5, then purity measures what routers learn about tokens and not domains, and our reading of D and F changes. The load-weighted result (b) lowered A as expected, so the "global balancing costs nothing" claim (4.2) now rests on a gap of 0.06 to 0.07. |
+| 1 | **Seeds, as the proposal planned.** 3 seeds for B, D, F (and C, E once run) and 2 for dense and A, with mean and spread in every table and plot. | One seed per run (5.3). The B against D loss pattern (3.2), F against D (H1) and the layer pattern (4.7) rest on small gaps. | About 32 min for the extra seeds of A, B, D, F and dense. The extra seeds of C and E add about 17 min more. | If the B against D purity gap (0.18 on one seed) is not clearly larger than the seed-to-seed spread, the scope result is not established. If the loss gaps between MoE runs fall inside the spread, we drop 3.2. |
+| 2 | **Noise floors.** (a) A label-permutation baseline that shuffles whole sequences. (b) A load-weighted purity. (c) The proposal's WikiText-103 control: B, D and F trained on data with no domain structure (WikiText split at random into three pseudo-domains, so purity is defined). | The floors we have are from independent routing (0.334 to 0.337) and untrained weights (0.389, 4.4). Purity ignores load (3.4). | **(b) done:** A 0.504 to 0.478, others unchanged (2.1). **(a)** cannot come from the saved counts, which are already summed over sequences. It needs `evaluate.py` to log counts per sequence and a re-evaluation of the checkpoints, with no retraining and a few minutes of GPU. **(c)** is three runs of about 13 min in total, plus a small data-prep change to split WikiText into pseudo-domains. | If a trained router on pseudo-domains scores purity near 0.5, then purity measures what routers learn about tokens and not domains, and our reading of D and F changes. The load-weighted result (b) lowered A as expected, so the "global balancing costs nothing" claim (4.2) now rests on a gap of 0.06 to 0.07. |
 | 3 | **Expert ablation and purity against damage (H3).** | H3 was untested. Purity describes routing, not function (3.4). | **Done** (2.2). | Result: H3 holds for A, D and F and not for B. Remaining doubt is one seed and 10 test batches per domain, so seeds (experiment 1) will also put error bars on rho. |
 
 ### Tier 2: questions our findings opened
 
 | # | Experiment | Why (finding) | Cost | What would change our mind |
 |---|---|---|---|---|
-| 4 | **Why was run A only partly collapsed?** Read the training-log minimum utilization (free). Then train A for four times as many steps. | 4.1: layer 6 has two experts holding 87% of tokens, and layer 1 lost an expert late in training. | Reading logs: free. Longer run: about 16 min (assumes linear scaling). Per-layer utilization is already done (4.1). | If utilization falls steadily with longer training, 5,000 steps hides collapse, and our conclusion about whether balancing is needed is limited by training length. |
+| 4 | **Why was run A only partly collapsed?** Read the training-log minimum utilization (free). Then train A for four times as many steps (20,000 steps, about 246M tokens, which is the proposal's budget). | 4.1: layer 6 has two experts holding 87% of tokens, and layer 1 lost an expert late in training. | Reading logs: free. Longer run: about 16 min (assumes linear scaling). Per-layer utilization is already done (4.1). | If utilization falls steadily with longer training, 5,000 steps hides collapse, and our conclusion about whether balancing is needed is limited by training length. |
 | 5 | **Strength sweep (first priority).** Run B and D at 0.001 (the proposal's weak value), and run C and E (0.1). | 4.3: our "weak" 0.01 is the proposal's strong value, so the scope result is only tested at one strength. 3.1 predicts that a stronger local loss lowers purity and a weaker one raises it. | The two 0.001 runs about 9 min, C and E about 9 min. | If purity under local scope does not move with strength, our explanation in 3.1 is wrong. If local at 0.001 still erases specialization, the effect comes from local scope itself and not from how strong the loss is. If local at 0.001 keeps purity near D's, the headline result depends on a strong penalty. |
 | 6 | **Specialization over training.** (a) **Done** for 25, 50 and 75% (4.6). (b) Add checkpoints earlier than 25% (for example 2, 5 and 10%) and rerun A, B, D and F. | Purity is already set at 25%, so the 25/50/75% points cannot show when routing forms. | (a) none. (b) about 17 min (four runs), and the new run must reproduce the Oct 28 numbers first. | Result so far: B is at the untrained level or below from the first checkpoint, so local balancing blocks specialization and does not erase it. (b) would show how early this happens, and whether B ever rises above the untrained level at the start. |
 | 7 | **Which layers specialize.** | Per-layer purity is in the result files. | **Done** (4.7). Still missing: seed spread, and the per-layer plot shows only eight runs (Oct 28 note). | Result: scope matters in every layer, and layer 6 gains most (D +0.26, F +0.33 over untrained) and layer 5 least (+0.07, +0.05). Seeds (experiment 1) will show whether the layer pattern is stable. |
 
-### Tier 3: the original hypotheses we have not tested
+### Tier 3: planned in the proposal, not yet done
 
 | # | Experiment | Why (finding) | Cost | What would change our mind |
 |---|---|---|---|---|
-| 8 | **H2: data variety.** Train A and D on a single domain (WikiText) with the same batch size, and compare the loss cost of balancing there against the three-domain mixture. | H2 is untested (6.2). Our single-domain NMI is undefined, so this uses loss and utilization, not purity. | About 9 min for two runs. | If balancing costs as much on one domain as on the mixture, H2 is false. If it costs nothing on one domain but something on the mixture, H2 holds. |
+| 8 | **Token-level routing per layer.** Compare H(expert given token) with H(expert given token and domain) in each layer, for shared tokens such as `=`, digits and `the` (the proposal's token-level metric). | 4.7: the layer pattern (layer 6 high, layer 5 low) is unexplained, and H2 is mixed (6.2). It tests whether late layers route by context and early layers by token identity. | No training. It needs `evaluate.py` to log token ids with routing, and the final checkpoints. | If routing in layer 6 depends on the domain beyond the token, late-layer specialization is about context. If it depends only on the token, the layer pattern is token identity and not domain structure. |
 | 9 | **What do specialized experts handle?** List the tokens each expert in D and F receives most often. | 3.5: all analysis so far is counts per domain. | No training. | If top tokens per expert are mostly punctuation or whitespace, "specialization" is mostly surface form. |
-| 10 | **Decide on expert-output similarity.** The proposal lists it and the repo does not implement it (6.1, row 9). Either implement it or state that we dropped it. | A listed measure with no result. | A small amount of code. | n/a |
+| 10 | **Expert-output similarity (CKA).** A stretch goal in the proposal, and a follow-up only if purity is high but ablation damage is diffuse. | That condition did not arise: H3 held for A, D and F (6.2). | A small amount of code. | We treat it as dropped unless purity and ablation disagree in the seed runs (6.1, row 9). |
 
 ### Order and dependencies
 
 1. Experiments 2b, 3, 6a and 7 are done from the committed results. Experiment 4's log reading needs only the training logs. Experiment 2a needs the final checkpoints copied off the cluster and a small change to `evaluate.py`.
-2. Experiments 1, 2c, 5, 6b and 8 need cluster time. By the estimates above they come to about 104 minutes of A100 time in total (56 + 4 + 18 + 17 + 9), not counting experiment 4's longer run (about 16 min).
-3. The strength sweep (experiment 5) is the one that could change our headline result, so it goes first. If time before the final deadline is short, run the two 0.001 runs (about 9 min) and then the seeds.
+2. Experiments 1, 2c, 5 and 6b need cluster time. By the estimates above they come to about 80 minutes of A100 time in total (32 + 13 + 18 + 17), not counting the extra seeds of C and E (about 17 min), seeds of the 0.001 runs, or experiment 4's longer run (about 16 min). Experiment 8 needs the final checkpoints and a small change to `evaluate.py`, and no training.
+3. The strength sweep (experiment 5) is the one that could change our headline result, so it goes first. If time before the final deadline is short, run the two 0.001 runs (about 9 min) and then the seeds. The proposal's timeline puts the final report on Dec 1.
 
-`TODO (team): assign an owner to each experiment, and confirm which of 1, 2c, 5, 6b and 8 we can run before the final deadline.`
+Proposed owners: Achyuthan takes the 0.001 runs of B and D and the extra seeds on NYU Torch, and Archi takes the WikiText control (2c). `TODO (team): Archi to confirm, and assign owners for 2a, 4, 6b, 8 and 9.`
