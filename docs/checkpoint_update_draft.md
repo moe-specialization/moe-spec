@@ -82,7 +82,7 @@ Runs B, D and F change one thing at a time. B and D use the same auxiliary loss 
 - **Two floors.** If routing ignored the token, purity would be 0.334 to 0.337 (a teammate's simulation from each run's expert loads and token counts). An untrained router with random weights reaches about 0.389 (4.4), because the domains use different tokens. We use 0.389 as the reference. A, D and F are well above it, and B (0.362) is below it, in every layer (3.1, 4.4).
 - **Load weighting.** It changes nothing for the balanced runs and lowers A from 0.504 to 0.478. The ordering D, F > A > B holds, and A's gap to D and F is larger than the unweighted numbers showed (4.2).
 - **Strength.** B and D ran at 0.01, which is the proposal's strong value (weak 1e-3, strong 1e-2), although our configs label it weak. So B and D are the proposal's C and E, and the B against D gap may partly reflect a strong penalty and not local scope alone (4.3).
-- **Figures.** Figures 1 to 3 in the ablation document show both reference levels: the untrained router (0.389, dotted) and the independent-routing floor (dashed).
+- **Figures.** Figures 2 and 3 show both reference levels: the untrained router (0.389, dotted) and the independent-routing floor (dashed). Figure 1 plots experts, not run-level purity, so it has neither line.
 
 ### 2.2 Expert ablation: does routing predict function? (H3)
 
@@ -168,12 +168,14 @@ The bugs we caught before training are covered in the Challenges section.
 **Expected.** We labelled run A "expected to collapse" in its config and in the MoE code: with no balancing, the router should send most tokens to a few experts.
 
 **Seen.** Utilization averaged over layers is 0.863 (1.0 is perfectly even, 0 is collapse), which looks uneven but not collapsed. By layer it is 0.86, 0.92, 0.97, 0.94, 0.89 and 0.59, so one layer is much worse than the rest.
+
 - **Layer 6.** Experts 1 and 6 receive 0.04% and 0.01% of the tokens, and two experts take 87% of the layer. They were already starved at 25% of training (0.34% and 0.15%; layer-6 utilization 0.53).
-- **Layer 1.** Expert 3 receives no tokens at all at the end. It was at 6.1% at 25% of training, 2.2% at 50% and 0 at 75%, so it died later than the layer-6 experts.
+- **Layer 1.** Expert 3 receives no tokens at all at the end. It was at 6.1% at 25% of training, 2.2% at 50%, almost none at 75% (8 tokens in the test set) and none at the end, so it died later than the layer-6 experts.
 
 **Why we missed it.** The Oct 28 update reported the six-layer average only. We now report utilization per layer and its minimum (0.59 for A, 0.996 or more for B, D and F).
 
 **What it changes.**
+
 - Without balancing, collapse is partial and sits mostly in the last layer, not spread across the model. That is a case for balancing that the average hid.
 - The nearly unused experts had high purity, which inflated A's purity (0.504 against 0.478 load-weighted, 3.4).
 - We still have not tested why collapse stayed partial. Possible reasons are that training is short (5,000 steps), that top-2 of 6 experts gives the router slack, and that mixing three domains in every batch keeps several experts busy. None of these is checked.
@@ -214,6 +216,7 @@ This is a finding from our own checks since Oct 28, not from the training runs.
 **Why.** Routing depends on the token being routed, and the three domains use different tokens, so even a random router sorts tokens by domain a little. "Chance" purity of 1/3 assumes tokens are assigned at random regardless of content, which a router never does.
 
 **What it changes.**
+
 - Measured from the untrained level, the gain from training is +0.115 (A), +0.153 (D) and +0.162 (F).
 - Run B (0.362) is slightly below the untrained level (0.389), and its NMI (0.003) is below the untrained 0.013. So local balancing did not just fail to add specialization, it left the router at or below what random weights give. The Oct 28 update described B as "barely above chance (0.333)", and this is a more accurate statement. The same holds layer by layer: B scores 0.350 to 0.373 in every layer, below the lowest untrained value in that layer for all three seeds.
 - The comparison between runs (scope matters more than method) is unaffected, since it uses the same metric on every run.
@@ -239,9 +242,9 @@ The loss-free bias method (F) came out about equal to the auxiliary loss at glob
 
 The dense baseline's loss goes from 3.762 to 2.965 over the same steps, so the MoE gap to dense is already there at 25% (0.07 to 0.09).
 
-![Figure 3. Routing purity and test loss during training](figures/fig_over_training.png)
+![Figure 2. Routing purity and test loss during training](figures/fig_over_training.png)
 
-*Figure 3. Left: routing purity at 25/50/75/100% of training (dotted: untrained router; dashed: independent-routing floor). Right: mean test loss over the three domains; the dense baseline is the gray line.*
+*Figure 2. Left: routing purity at 25/50/75/100% of training (dotted: untrained router; dashed: independent-routing floor). Right: mean test loss over the three domains; the dense baseline is the gray line.*
 
 **What it adds.** B is below the untrained level (0.389) from the first checkpoint, so local balancing seems to prevent specialization and not to erase it later. This answers experiment 6a in section 7.
 
@@ -251,9 +254,9 @@ The dense baseline's loss goes from 3.762 to 2.965 over the same steps, so the M
 
 **Seen.** Purity by layer (layers 1 to 6): D 0.50, 0.52, 0.56, 0.55, 0.46, 0.66. F 0.52, 0.54, 0.52, 0.56, 0.44, 0.73. A 0.47, 0.55, 0.54, 0.54, 0.43, 0.50. B stays at 0.35 to 0.37 in every layer. Averaged over the three untrained seeds, purity is 0.37 to 0.40 in every layer, with no clear trend.
 
-![Figure 2. Routing purity per layer](figures/fig_purity_by_layer.png)
+![Figure 3. Routing purity per layer](figures/fig_purity_by_layer.png)
 
-*Figure 2. Routing purity in each of the 6 MoE layers. Dotted: untrained router; dashed: independent-routing floor.*
+*Figure 3. Routing purity in each of the 6 MoE layers. Dotted: untrained router; dashed: independent-routing floor.*
 
 **What it says.** The proposal's H2 expected specialization to increase with depth, and the data show a mixed picture (6.2). Measured from the untrained level, the gain in layer 6 is +0.26 (D) and +0.33 (F), and in layer 5 only +0.07 and +0.05. Specialization does not simply grow with depth. In A, the last layer is where the collapse happened (4.1), and its purity there (0.50) is not the highest.
 
@@ -321,7 +324,7 @@ Things the proposal planned that we did as planned: 6 experts with top-2 and no 
 |---|---|---|
 | **H1 (Q1)** Global scope gives substantially higher purity than local scope at similar utilization. Method (D against F) matters much less than scope. Absolute purity is lower than in script-separated domains. | **Supported, one seed, at one strength.** Purity 0.542 (D, global) against 0.362 (B, local) at the same utilization (0.999). D against F moves purity by 0.010. | Runs B, D, F (2.1). Local balancing leaves routing below an untrained router (4.4) and at that level from the first checkpoint (4.6). The strength is the proposal's strong value (4.3), so the proposal's weak setting is untested. We cannot check "lower than script-separated domains" without the replication arm. |
 | **H2 (Q2)** Specialization increases with depth. Local balancing costs the most purity in the later layers. | **Mixed.** In D and F the last layer is the most specialized (0.66, 0.73), but layer 5 is the least (0.46, 0.43), so the rise is not steady. The global-minus-local gap (D minus B) is largest in layer 6 (0.30) and smallest in layer 5 (0.10), with layers 3 and 4 at about 0.20. | Section 4.7. One seed. In A the last layer is where the collapse happened (4.1). |
-| **H3 (Q3)** Damage concentration correlates with routing purity. Global-scope models show "one domain hurt a lot", and local-scope models "everything hurt a little". | **Supported for the globally balanced runs, and for A. In B the relation disappears.** Within each layer, rho is +0.78 (F), +0.64 (D), +0.69 (A) and +0.07 (B, p = 0.73). Main routed domain equals most-hurt domain for 83% (F, D), 74% (A) and 53% (B), against about 34% by chance. | Section 2.2. One seed, 10 test batches per domain. We rest H3 on the per-expert correlation and the domain match, not on run-level concentration (2.2). |
+| **H3 (Q3)** Damage concentration correlates with routing purity. Global-scope models show "one domain hurt a lot", and local-scope models "everything hurt a little". | **Supported for the globally balanced runs, and for A. In B the relation disappears.** Within each layer, rho is +0.78 (F), +0.64 (D), +0.69 (A) and +0.07 (B, p = 0.74). Main routed domain equals most-hurt domain for 83% (F, D), 74% (A) and 53% (B), against about 34% by chance. | Section 2.2. One seed, 10 test batches per domain. We rest H3 on the per-expert correlation and the domain match, not on run-level concentration (2.2). |
 
 ### 6.3 Where we stand against the proposal's Nov 11 milestone
 
