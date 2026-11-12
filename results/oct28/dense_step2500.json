@@ -1,0 +1,23 @@
+{
+  "run_name": "dense",
+  "step": 2500,
+  "checkpoint": "ckpt/dense/ckpt_step2500.pt",
+  "balance": "dense",
+  "scope": null,
+  "aux_coef": null,
+  "seed": 1337,
+  "max_iters": 5000,
+  "domains": [
+    "stories",
+    "code",
+    "math"
+  ],
+  "eval_batches": 50,
+  "eval_batch_size": 32,
+  "loss": {
+    "stories": 2.568748450279236,
+    "code": 2.536531057357788,
+    "math": 4.8031697177886965
+  },
+  "loss_mean": 3.30281640847524
+}
