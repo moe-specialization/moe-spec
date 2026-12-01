@@ -124,7 +124,9 @@ def save(fig, out_dir, name):
 
 def seeds_note(groups):
     n = sorted({len(v) for v in groups.values()})
-    return f"mean ± SD over {n[0]}" + (f"–{n[-1]}" if len(n) > 1 else "") + " seed(s)"
+    if n[-1] == 1:
+        return "1 seed"
+    return f"mean ± SD over {n[0]}" + (f"–{n[-1]}" if len(n) > 1 else "") + " seeds"
 
 
 # ---------------------------------------------------------------------------
@@ -134,8 +136,10 @@ def fig_tradeoff(groups, floor, out):
     pts = []
     for s, runs in groups.items():
         (um, us), (pm, ps) = ms([r["util"] for r in runs]), ms([r["purity"] for r in runs])
-        ax.errorbar(um, pm, xerr=us, yerr=ps, fmt="o", color=color(s), ms=7, mec="white",
-                    mew=1.2, capsize=3, zorder=3, label=f"{label(s)}: {s} (n={len(runs)})")
+        if us > 0 or ps > 0:
+            ax.errorbar(um, pm, xerr=us, yerr=ps, fmt="none", ecolor=color(s), capsize=3, zorder=2)
+        ax.plot(um, pm, "o", color=color(s), ms=7, mec="white", mew=1.2, zorder=3,
+                label=f"{label(s)}: {s} (n={len(runs)})")
         pts.append((pm, um, s))
     # Short letter labels, staggered so points that sit close together stay readable
     offsets = [(8, 2), (-26, 2), (8, -11), (-26, -11)]
@@ -187,8 +191,11 @@ def fig_strength(groups, floor, out):
             continue
         pts.sort()
         c, m, sd = map(np.array, zip(*pts))
-        ax.errorbar(c, m, yerr=sd, color=SERIES[1] if scope == "local" else SERIES[2],
-                    marker="o", ms=6, mec="white", capsize=3, lw=2, label=f"{scope} scope")
+        col = SERIES[1] if scope == "local" else SERIES[2]
+        if (sd > 0).any():
+            ax.errorbar(c, m, yerr=sd, fmt="none", ecolor=col, capsize=3, zorder=2)
+        ax.plot(c, m, color=col, marker="o", ms=6, mec="white", lw=2, zorder=3,
+                label=f"{scope} scope")
     if "bias, global" in groups:
         m, _ = ms([r["purity"] for r in groups["bias, global"]])
         ax.axhline(m, color=SERIES[3], ls="--", lw=1)
