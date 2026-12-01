@@ -1,0 +1,13 @@
+
+=== run_B_weak_s1339 (/scratch/as21154/moe/ckpt/run_B_weak_s1339/ckpt.pt) | MoE ===
+  loss   | stories 2.1955 | code 2.1264 | math 4.2844
+  purity 0.506 | util 0.961 | nmi 0.091
+  purity per layer: 0.573 0.587 0.438 0.439 0.530 0.468
+  ablation layer 1/6 done
+  ablation layer 2/6 done
+  ablation layer 3/6 done
+  ablation layer 4/6 done
+  ablation layer 5/6 done
+  ablation layer 6/6 done
+  ablation concentration 0.643 (1.0 = each expert's damage hits one domain, ~0.33 = spread evenly)
+  saved results/final/run_B_weak_s1339.json

@@ -53,13 +53,31 @@ total damage per layer [0.334 0.043 0.106 0.145 0.117 0.072]
 n experts 36 | rho pooled +0.59 (p 0.0002) | rho within layer +0.65 (p 0.0002)
 main domain = most-hurt domain: 78% (chance from the two marginals 34%)
 
+== run_B_weak_s1338
+purity 0.480 | load-weighted purity 0.470
+utilization per layer [0.87 0.99 0.99 0.98 0.99 0.98] | min 0.87
+smallest expert share per layer (%) [ 0.62 14.58 12.69 12.39 13.06 11.13]
+ablation concentration 0.622; negative damage entries 0.9%; total damage per expert (positive part) 0.136
+total damage per layer [0.293 0.097 0.093 0.161 0.094 0.076]
+n experts 36 | rho pooled +0.75 (p 0.0002) | rho within layer +0.82 (p 0.0002)
+main domain = most-hurt domain: 75% (chance from the two marginals 32%)
+
+== run_B_weak_s1339
+purity 0.506 | load-weighted purity 0.493
+utilization per layer [0.87 0.98 0.97 0.99 0.99 0.96] | min 0.87
+smallest expert share per layer (%) [ 2.32 11.39 12.17 13.19 12.26  9.83]
+ablation concentration 0.643; negative damage entries 2.8%; total damage per expert (positive part) 0.127
+total damage per layer [0.252 0.079 0.124 0.128 0.123 0.058]
+n experts 36 | rho pooled +0.78 (p 0.0002) | rho within layer +0.68 (p 0.0002)
+main domain = most-hurt domain: 78% (chance from the two marginals 34%)
+
 == run_C
 purity 0.342 | load-weighted purity 0.342
 utilization per layer [1. 1. 1. 1. 1. 1.] | min 1.0
 smallest expert share per layer (%) [16.12 15.91 16.21 16.32 16.17 16.41]
 ablation concentration 0.486; negative damage entries 0.0%; total damage per expert (positive part) 0.113
 total damage per layer [0.298 0.068 0.092 0.088 0.093 0.037]
-n experts 36 | rho pooled -0.38 (p 0.0248) | rho within layer -0.34 (p 0.0636)
+n experts 36 | rho pooled -0.38 (p 0.0208) | rho within layer -0.34 (p 0.0650)
 main domain = most-hurt domain: 39% (chance from the two marginals 32%)
 
 == run_D
@@ -68,7 +86,7 @@ utilization per layer [1. 1. 1. 1. 1. 1.] | min 1.0
 smallest expert share per layer (%) [13.56 15.91 15.16 15.28 16.   15.8 ]
 ablation concentration 0.687; negative damage entries 4.6%; total damage per expert (positive part) 0.142
 total damage per layer [0.334 0.059 0.121 0.134 0.121 0.085]
-n experts 36 | rho pooled +0.79 (p 0.0002) | rho within layer +0.64 (p 0.0006)
+n experts 36 | rho pooled +0.79 (p 0.0002) | rho within layer +0.64 (p 0.0002)
 main domain = most-hurt domain: 83% (chance from the two marginals 34%)
 
 == run_D_s1338
@@ -95,8 +113,26 @@ utilization per layer [0.98 0.99 0.98 0.99 0.99 0.97] | min 0.97
 smallest expert share per layer (%) [10.77 11.53  9.61 13.12 11.94 11.8 ]
 ablation concentration 0.630; negative damage entries 3.7%; total damage per expert (positive part) 0.144
 total damage per layer [0.335 0.064 0.125 0.133 0.11  0.097]
-n experts 36 | rho pooled +0.74 (p 0.0002) | rho within layer +0.64 (p 0.0002)
+n experts 36 | rho pooled +0.74 (p 0.0002) | rho within layer +0.64 (p 0.0006)
 main domain = most-hurt domain: 86% (chance from the two marginals 37%)
+
+== run_D_weak_s1338
+purity 0.557 | load-weighted purity 0.545
+utilization per layer [0.98 0.98 0.99 0.98 0.99 0.99] | min 0.98
+smallest expert share per layer (%) [ 8.94 11.08 11.93 11.65 12.01 11.75]
+ablation concentration 0.673; negative damage entries 2.8%; total damage per expert (positive part) 0.136
+total damage per layer [0.284 0.095 0.099 0.164 0.092 0.083]
+n experts 36 | rho pooled +0.77 (p 0.0002) | rho within layer +0.72 (p 0.0002)
+main domain = most-hurt domain: 83% (chance from the two marginals 35%)
+
+== run_D_weak_s1339
+purity 0.564 | load-weighted purity 0.550
+utilization per layer [0.94 0.99 0.99 0.99 0.99 0.97] | min 0.94
+smallest expert share per layer (%) [ 7.07 12.59 12.5  11.28 13.83  8.69]
+ablation concentration 0.678; negative damage entries 6.5%; total damage per expert (positive part) 0.137
+total damage per layer [0.262 0.088 0.131 0.134 0.141 0.069]
+n experts 36 | rho pooled +0.87 (p 0.0002) | rho within layer +0.77 (p 0.0002)
+main domain = most-hurt domain: 81% (chance from the two marginals 33%)
 
 == run_E
 purity 0.538 | load-weighted purity 0.538
