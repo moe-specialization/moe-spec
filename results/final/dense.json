@@ -1,0 +1,23 @@
+{
+  "run_name": "dense",
+  "step": 5000,
+  "checkpoint": "/scratch/as21154/moe/ckpt/dense/ckpt.pt",
+  "balance": "dense",
+  "scope": null,
+  "aux_coef": null,
+  "seed": 1337,
+  "max_iters": 5000,
+  "domains": [
+    "stories",
+    "code",
+    "math"
+  ],
+  "eval_batches": 50,
+  "eval_batch_size": 32,
+  "loss": {
+    "stories": 2.3033558177947997,
+    "code": 2.201472043991089,
+    "math": 4.388894453048706
+  },
+  "loss_mean": 2.9645741049448646
+}

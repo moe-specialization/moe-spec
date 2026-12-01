@@ -1,0 +1,4 @@
+
+=== dense_s1338 (/scratch/as21154/moe/ckpt/dense_s1338/ckpt.pt) | dense ===
+  loss   | stories 2.2988 | code 2.2079 | math 4.3906
+  saved results/final/dense_s1338.json

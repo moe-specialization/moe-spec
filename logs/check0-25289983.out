@@ -1,0 +1,35 @@
+run     what          oct28     final      diff
+dense   loss_mean    2.9645    2.9646   +0.0000
+dense   loss.stories    2.3033    2.3034   +0.0001
+dense   loss.code    2.2015    2.2015   +0.0000
+dense   loss.math    4.3889    4.3889   -0.0000
+run_A   loss_mean    2.8749    2.8749   -0.0000
+run_A   loss.stories    2.1997    2.1997   -0.0000
+run_A   loss.code    2.1294    2.1294   -0.0000
+run_A   loss.math    4.2957    4.2956   -0.0000
+run_A   purity       0.5042    0.5041   -0.0001
+run_A   util         0.8626    0.8626   -0.0000
+run_A   nmi          0.1029    0.1029   +0.0000
+run_B   loss_mean    2.8887    2.8887   +0.0000
+run_B   loss.stories    2.2026    2.2027   +0.0000
+run_B   loss.code    2.1478    2.1478   +0.0000
+run_B   loss.math    4.3156    4.3155   -0.0001
+run_B   purity       0.3617    0.3617   +0.0000
+run_B   util         0.9990    0.9990   +0.0000
+run_B   nmi          0.0034    0.0034   +0.0000
+run_D   loss_mean    2.8712    2.8712   -0.0000
+run_D   loss.stories    2.1937    2.1936   -0.0001
+run_D   loss.code    2.1306    2.1306   -0.0000
+run_D   loss.math    4.2894    4.2894   +0.0000
+run_D   purity       0.5416    0.5416   +0.0000
+run_D   util         0.9986    0.9986   -0.0000
+run_D   nmi          0.1511    0.1511   -0.0000
+run_F   loss_mean    2.8647    2.8646   -0.0000
+run_F   loss.stories    2.1869    2.1869   -0.0000
+run_F   loss.code    2.1216    2.1216   +0.0000
+run_F   loss.math    4.2855    4.2854   -0.0000
+run_F   purity       0.5513    0.5513   +0.0000
+run_F   util         0.9998    0.9998   -0.0000
+run_F   nmi          0.1687    0.1687   +0.0000
+
+PASS: all loss_mean and purity values within 0.005 of Oct 28

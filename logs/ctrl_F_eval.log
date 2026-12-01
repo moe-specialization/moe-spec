@@ -1,0 +1,13 @@
+
+=== ctrl_F (/scratch/as21154/moe/ckpt/ctrl_F/ckpt.pt) | MoE ===
+  loss   | wiki0 4.3092 | wiki1 4.2870 | wiki2 4.2738
+  purity 0.336 | util 1.000 | nmi 0.000
+  purity per layer: 0.335 0.335 0.335 0.336 0.336 0.337
+  ablation layer 1/6 done
+  ablation layer 2/6 done
+  ablation layer 3/6 done
+  ablation layer 4/6 done
+  ablation layer 5/6 done
+  ablation layer 6/6 done
+  ablation concentration 0.345 (1.0 = each expert's damage hits one domain, ~0.33 = spread evenly)
+  saved results/control/ctrl_F.json

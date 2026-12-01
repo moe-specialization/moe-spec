@@ -1,0 +1,13 @@
+
+=== run_A (/scratch/as21154/moe/ckpt/run_A/ckpt.pt) | MoE ===
+  loss   | stories 2.1997 | code 2.1294 | math 4.2956
+  purity 0.504 | util 0.863 | nmi 0.103
+  purity per layer: 0.473 0.549 0.536 0.540 0.430 0.497
+  ablation layer 1/6 done
+  ablation layer 2/6 done
+  ablation layer 3/6 done
+  ablation layer 4/6 done
+  ablation layer 5/6 done
+  ablation layer 6/6 done
+  ablation concentration 0.660 (1.0 = each expert's damage hits one domain, ~0.33 = spread evenly)
+  saved results/final/run_A.json

@@ -227,3 +227,6 @@ wandb/
 *.pt
 .venv/
 results_mac_test/
+
+# Keep run logs (final runs)
+!logs/*.log

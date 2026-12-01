@@ -1,0 +1,51 @@
+================ phase figs ================
+================ summaries and figures ================
+| Setting | Seeds | purity | load_weighted_purity | util | min_layer_util | nmi | ablation_concentration | loss_mean | loss_stories | loss_code | loss_math |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| dense | 1337,1338 | — | — | — | — | — | — | 2.965 ± 0.001 | 2.301 ± 0.003 | 2.205 ± 0.005 | 4.390 ± 0.001 |
+| no balancing | 1337,1338 | 0.520 ± 0.023 | 0.485 ± 0.009 | 0.877 ± 0.020 | 0.688 ± 0.133 | 0.112 ± 0.013 | 0.667 ± 0.011 | 2.875 ± 0.001 | 2.203 ± 0.004 | 2.132 ± 0.003 | 4.292 ± 0.006 |
+| aux 0.001, global | 1337 | 0.536 | 0.526 | 0.984 | 0.974 | 0.153 | 0.630 | 2.889 | 2.202 | 2.145 | 4.319 |
+| aux 0.001, local | 1337 | 0.489 | 0.480 | 0.981 | 0.963 | 0.090 | 0.610 | 2.869 | 2.197 | 2.123 | 4.287 |
+| aux 0.01, global | 1337,1338,1339 | 0.553 ± 0.012 | 0.552 ± 0.012 | 0.999 ± 0.000 | 0.996 ± 0.001 | 0.166 ± 0.017 | 0.674 ± 0.012 | 2.870 ± 0.016 | 2.192 ± 0.003 | 2.126 ± 0.019 | 4.291 ± 0.028 |
+| aux 0.01, local | 1337,1338,1339 | 0.365 ± 0.004 | 0.365 ± 0.004 | 0.999 ± 0.000 | 0.997 ± 0.000 | 0.004 ± 0.001 | 0.507 ± 0.010 | 2.879 ± 0.013 | 2.201 ± 0.005 | 2.136 ± 0.016 | 4.299 ± 0.027 |
+| aux 0.1, global | 1337 | 0.538 | 0.538 | 1.000 | 1.000 | 0.126 | 0.681 | 2.874 | 2.198 | 2.130 | 4.295 |
+| aux 0.1, local | 1337 | 0.342 | 0.342 | 1.000 | 1.000 | 0.000 | 0.486 | 2.893 | 2.206 | 2.157 | 4.317 |
+| bias, global | 1337,1338,1339 | 0.545 ± 0.012 | 0.545 ± 0.012 | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.158 ± 0.016 | 0.675 ± 0.015 | 2.867 ± 0.007 | 2.190 ± 0.003 | 2.125 ± 0.010 | 4.287 ± 0.010 |
+| Setting | Seeds | purity | load_weighted_purity | util | min_layer_util | nmi | ablation_concentration | loss_mean | loss_wiki1 | loss_wiki0 | loss_wiki2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| aux 0.01, global | 1337 | 0.336 | 0.336 | 0.998 | 0.997 | 0.000 | 0.345 | 4.284 | 4.282 | 4.301 | 4.270 |
+| aux 0.01, local | 1337 | 0.335 | 0.335 | 0.999 | 0.996 | 0.000 | 0.343 | 4.284 | 4.281 | 4.300 | 4.271 |
+| bias, global | 1337 | 0.336 | 0.336 | 1.000 | 1.000 | 0.000 | 0.345 | 4.290 | 4.287 | 4.309 | 4.274 |
+| Run | Setting | Purity | Util | NMI | Loss stories | Loss code | Loss math | Loss mean |
+|---|---|---|---|---|---|---|---|---|
+| dense | dense | — | — | — | 2.303 | 2.201 | 4.389 | 2.965 |
+| dense_s1338 | dense | — | — | — | 2.299 | 2.208 | 4.391 | 2.966 |
+| run_A | no balancing | 0.504 | 0.863 | 0.103 | 2.200 | 2.129 | 4.296 | 2.875 |
+| run_A_s1338 | no balancing | 0.537 | 0.891 | 0.121 | 2.206 | 2.134 | 4.288 | 2.876 |
+| run_B | aux 0.01, local | 0.362 | 0.999 | 0.003 | 2.203 | 2.148 | 4.316 | 2.889 |
+| run_B_s1338 | aux 0.01, local | 0.369 | 0.999 | 0.005 | 2.195 | 2.144 | 4.314 | 2.884 |
+| run_B_s1339 | aux 0.01, local | 0.365 | 0.999 | 0.004 | 2.205 | 2.118 | 4.268 | 2.864 |
+| run_B_weak | aux 0.001, local | 0.489 | 0.981 | 0.090 | 2.197 | 2.123 | 4.287 | 2.869 |
+| run_C | aux 0.1, local | 0.342 | 1.000 | 0.000 | 2.206 | 2.157 | 4.317 | 2.893 |
+| run_D | aux 0.01, global | 0.542 | 0.999 | 0.151 | 2.194 | 2.131 | 4.289 | 2.871 |
+| run_D_s1338 | aux 0.01, global | 0.565 | 0.999 | 0.185 | 2.193 | 2.143 | 4.321 | 2.885 |
+| run_D_s1339 | aux 0.01, global | 0.552 | 0.999 | 0.162 | 2.189 | 2.106 | 4.264 | 2.853 |
+| run_D_weak | aux 0.001, global | 0.536 | 0.984 | 0.153 | 2.202 | 2.145 | 4.319 | 2.889 |
+| run_E | aux 0.1, global | 0.538 | 1.000 | 0.126 | 2.198 | 2.130 | 4.295 | 2.874 |
+| run_F | bias, global | 0.551 | 1.000 | 0.169 | 2.187 | 2.122 | 4.285 | 2.865 |
+| run_F_s1338 | bias, global | 0.553 | 1.000 | 0.166 | 2.194 | 2.136 | 4.297 | 2.876 |
+| run_F_s1339 | bias, global | 0.532 | 1.000 | 0.140 | 2.190 | 2.118 | 4.278 | 2.862 |
+
+Plots and summary.md saved in results/final/
+untrained floor from 3 runs: 0.388
+settings: {'A': 2, 'B-weak': 1, 'B': 3, 'C': 1, 'D-weak': 1, 'D': 3, 'E': 1, 'F': 3}
+wrote results/final/figures/fig1_tradeoff.png
+wrote results/final/figures/fig2_purity_by_layer.png
+wrote results/final/figures/fig3_strength.png
+wrote results/final/figures/fig4_control.png
+wrote results/final/figures/fig5_ablation_vs_purity.png
+wrote results/final/figures/fig6_over_training.png
+wrote results/final/ablation_checks.txt
+
+Done. Commit the results (not the checkpoints):
+  git add results logs && git commit -m 'Final runs' && git push
