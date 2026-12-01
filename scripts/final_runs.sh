@@ -11,6 +11,7 @@
 #   3  WIKITEXT CONTROL: B, D, F on random pseudo-domains                (~15 min)
 #   4  C and E (aux 0.1, local and global)                               (~10 min)
 #   5  optional: seeds 1338, 1339 for the weak runs of phase 1           (~20 min)
+#   6  optional: seeds 1338, 1339 for C and E (aux 0.1)                  (~20 min)
 #   tokens  optional: top tokens per expert for D, F, B (no training)
 #   figs    figures and summary tables only (no GPU)
 #
@@ -99,6 +100,13 @@ phase5() {
   for s in 1338 1339; do
     run "run_B_weak_s$s" configs/run_B_weak.yaml --seed $s
     run "run_D_weak_s$s" configs/run_D_weak.yaml --seed $s
+  done
+}
+
+phase6() {
+  for s in 1338 1339; do
+    run "run_C_s$s" configs/run_C.yaml --seed $s
+    run "run_E_s$s" configs/run_E.yaml --seed $s
   done
 }
 

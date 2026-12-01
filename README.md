@@ -60,12 +60,12 @@ decay to 6e-5, bfloat16, 5,000 steps (61M tokens). One A100 per run, about 4 min
 |---|---|---|---|---|
 | dense | none (no MoE) | – | – | 1337, 1338 |
 | A | none | – | – | 1337, 1338 |
-| B-weak | auxiliary loss | local (per sequence) | 1e-3 | 1337 |
+| B-weak | auxiliary loss | local (per sequence) | 1e-3 | 1337, 1338, 1339 |
 | B | auxiliary loss | local | 1e-2 | 1337, 1338, 1339 |
-| C | auxiliary loss | local | 1e-1 | 1337 |
-| D-weak | auxiliary loss | global (whole batch) | 1e-3 | 1337 |
+| C | auxiliary loss | local | 1e-1 | 1337, 1338, 1339 |
+| D-weak | auxiliary loss | global (whole batch) | 1e-3 | 1337, 1338, 1339 |
 | D | auxiliary loss | global | 1e-2 | 1337, 1338, 1339 |
-| E | auxiliary loss | global | 1e-1 | 1337 |
+| E | auxiliary loss | global | 1e-1 | 1337, 1338, 1339 |
 | F | bias-based (loss-free) | global | step 1e-3 | 1337, 1338, 1339 |
 | ctrl_B, ctrl_D, ctrl_F | as B, D, F | | | 1337, on WikiText split at random into 3 pseudo-domains |
 
