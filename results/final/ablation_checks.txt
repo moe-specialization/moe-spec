@@ -80,13 +80,31 @@ total damage per layer [0.298 0.068 0.092 0.088 0.093 0.037]
 n experts 36 | rho pooled -0.38 (p 0.0208) | rho within layer -0.34 (p 0.0650)
 main domain = most-hurt domain: 39% (chance from the two marginals 32%)
 
+== run_C_s1338
+purity 0.340 | load-weighted purity 0.340
+utilization per layer [1. 1. 1. 1. 1. 1.] | min 1.0
+smallest expert share per layer (%) [15.85 16.1  16.21 15.94 16.32 16.04]
+ablation concentration 0.469; negative damage entries 0.0%; total damage per expert (positive part) 0.105
+total damage per layer [0.283 0.042 0.062 0.087 0.088 0.065]
+n experts 36 | rho pooled +0.05 (p 0.7802) | rho within layer +0.19 (p 0.3227)
+main domain = most-hurt domain: 39% (chance from the two marginals 28%)
+
+== run_C_s1339
+purity 0.341 | load-weighted purity 0.341
+utilization per layer [1. 1. 1. 1. 1. 1.] | min 1.0
+smallest expert share per layer (%) [16.06 16.08 15.81 15.97 16.29 16.07]
+ablation concentration 0.470; negative damage entries 0.0%; total damage per expert (positive part) 0.102
+total damage per layer [0.265 0.034 0.08  0.075 0.1   0.06 ]
+n experts 36 | rho pooled +0.03 (p 0.8702) | rho within layer +0.10 (p 0.6353)
+main domain = most-hurt domain: 44% (chance from the two marginals 28%)
+
 == run_D
 purity 0.542 | load-weighted purity 0.540
 utilization per layer [1. 1. 1. 1. 1. 1.] | min 1.0
 smallest expert share per layer (%) [13.56 15.91 15.16 15.28 16.   15.8 ]
 ablation concentration 0.687; negative damage entries 4.6%; total damage per expert (positive part) 0.142
 total damage per layer [0.334 0.059 0.121 0.134 0.121 0.085]
-n experts 36 | rho pooled +0.79 (p 0.0002) | rho within layer +0.64 (p 0.0002)
+n experts 36 | rho pooled +0.79 (p 0.0002) | rho within layer +0.64 (p 0.0008)
 main domain = most-hurt domain: 83% (chance from the two marginals 34%)
 
 == run_D_s1338
@@ -113,7 +131,7 @@ utilization per layer [0.98 0.99 0.98 0.99 0.99 0.97] | min 0.97
 smallest expert share per layer (%) [10.77 11.53  9.61 13.12 11.94 11.8 ]
 ablation concentration 0.630; negative damage entries 3.7%; total damage per expert (positive part) 0.144
 total damage per layer [0.335 0.064 0.125 0.133 0.11  0.097]
-n experts 36 | rho pooled +0.74 (p 0.0002) | rho within layer +0.64 (p 0.0006)
+n experts 36 | rho pooled +0.74 (p 0.0002) | rho within layer +0.64 (p 0.0004)
 main domain = most-hurt domain: 86% (chance from the two marginals 37%)
 
 == run_D_weak_s1338
@@ -142,6 +160,24 @@ ablation concentration 0.681; negative damage entries 0.9%; total damage per exp
 total damage per layer [0.362 0.058 0.079 0.122 0.134 0.094]
 n experts 36 | rho pooled +0.82 (p 0.0002) | rho within layer +0.72 (p 0.0002)
 main domain = most-hurt domain: 86% (chance from the two marginals 34%)
+
+== run_E_s1338
+purity 0.528 | load-weighted purity 0.528
+utilization per layer [1. 1. 1. 1. 1. 1.] | min 1.0
+smallest expert share per layer (%) [16.39 16.27 16.33 16.34 16.2  16.33]
+ablation concentration 0.668; negative damage entries 2.8%; total damage per expert (positive part) 0.126
+total damage per layer [0.256 0.097 0.138 0.103 0.099 0.063]
+n experts 36 | rho pooled +0.65 (p 0.0004) | rho within layer +0.41 (p 0.0248)
+main domain = most-hurt domain: 78% (chance from the two marginals 35%)
+
+== run_E_s1339
+purity 0.522 | load-weighted purity 0.521
+utilization per layer [1. 1. 1. 1. 1. 1.] | min 1.0
+smallest expert share per layer (%) [16.36 16.26 15.88 16.26 16.32 15.87]
+ablation concentration 0.643; negative damage entries 4.6%; total damage per expert (positive part) 0.128
+total damage per layer [0.277 0.048 0.117 0.123 0.129 0.072]
+n experts 36 | rho pooled +0.68 (p 0.0002) | rho within layer +0.70 (p 0.0002)
+main domain = most-hurt domain: 81% (chance from the two marginals 34%)
 
 == run_F
 purity 0.551 | load-weighted purity 0.551
