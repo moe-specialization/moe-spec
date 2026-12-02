@@ -82,7 +82,7 @@ On a GPU node (NYU Torch), from the repo root:
 `final_runs.sh` trains and evaluates every run above (skipping any that already exist),
 then writes the summaries and figures. Phases can be run on their own, e.g.
 `bash scripts/final_runs.sh 1` for the strength sweep; see the header of the script.
-Figures only (no GPU): `bash scripts/final_runs.sh figs`.
+Figures and summary tables only (no GPU, no data download): `bash scripts/final_runs.sh figs`.
 
 Single run by hand:
 
@@ -103,6 +103,6 @@ Checkpoints (about 135 MB each) are not in the repo; they are on NYU Torch.
 
 ## Acknowledgements
 
-Model code adapted from nanoGPT (Karpathy, MIT License). Balancing references: Switch
+Model code adapted from nanoGPT (Karpathy, MIT License; see `LICENSE-nanoGPT`). Balancing references: Switch
 Transformer (Fedus et al., 2022), Auxiliary-Loss-Free Load Balancing (Wang et al., 2024).
 Setup and metrics follow Falke et al. (2026), MoE Routing Testbed.

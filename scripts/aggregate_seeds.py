@@ -61,7 +61,10 @@ def main():
         key = (setting(r), tuple(r["domains"]))
         groups.setdefault(key, []).append(r)
 
-    domains = sorted({d for (_, ds) in groups for d in ds}, key=lambda d: ["stories", "code", "math"].index(d) if d in ("stories", "code", "math") else 9)
+    # Fixed column order: stories, code, math first, then any other domain alphabetically
+    known = ["stories", "code", "math"]
+    domains = sorted({d for (_, ds) in groups for d in ds},
+                     key=lambda d: (known.index(d) if d in known else len(known), d))
     cols = METRICS + [f"loss_{d}" for d in domains]
     head = ["Setting", "Seeds"] + cols
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]

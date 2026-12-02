@@ -1,7 +1,7 @@
 {
   "run_name": "untrained_s0",
   "step": 5000,
-  "checkpoint": "/scratch/as21154/moe/ckpt/untrained/untrained_s0/ckpt.pt",
+  "checkpoint": "ckpt/untrained/untrained_s0/ckpt.pt",
   "balance": "aux",
   "scope": "global",
   "aux_coef": 0.01,

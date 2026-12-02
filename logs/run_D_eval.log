@@ -1,5 +1,5 @@
 
-=== run_D (/scratch/as21154/moe/ckpt/run_D/ckpt.pt) | MoE ===
+=== run_D (ckpt/run_D/ckpt.pt) | MoE ===
   loss   | stories 2.1936 | code 2.1306 | math 4.2894
   purity 0.542 | util 0.999 | nmi 0.151
   purity per layer: 0.496 0.518 0.563 0.549 0.461 0.663

@@ -1,7 +1,7 @@
 {
   "run_name": "ctrl_D",
   "step": 5000,
-  "checkpoint": "/scratch/as21154/moe/ckpt/ctrl_D/ckpt.pt",
+  "checkpoint": "ckpt/ctrl_D/ckpt.pt",
   "balance": "aux",
   "scope": "global",
   "aux_coef": 0.01,

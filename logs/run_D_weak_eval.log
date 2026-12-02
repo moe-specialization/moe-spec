@@ -1,5 +1,5 @@
 
-=== run_D_weak (/scratch/as21154/moe/ckpt/run_D_weak/ckpt.pt) | MoE ===
+=== run_D_weak (ckpt/run_D_weak/ckpt.pt) | MoE ===
   loss   | stories 2.2022 | code 2.1451 | math 4.3186
   purity 0.536 | util 0.984 | nmi 0.153
   purity per layer: 0.483 0.594 0.589 0.493 0.466 0.588

@@ -1,7 +1,7 @@
 {
   "run_name": "ctrl_B",
   "step": 5000,
-  "checkpoint": "/scratch/as21154/moe/ckpt/ctrl_B/ckpt.pt",
+  "checkpoint": "ckpt/ctrl_B/ckpt.pt",
   "balance": "aux",
   "scope": "local",
   "aux_coef": 0.01,

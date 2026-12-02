@@ -1,7 +1,7 @@
 {
   "run_name": "run_D_weak",
   "step": 5000,
-  "checkpoint": "/scratch/as21154/moe/ckpt/run_D_weak/ckpt.pt",
+  "checkpoint": "ckpt/run_D_weak/ckpt.pt",
   "balance": "aux",
   "scope": "global",
   "aux_coef": 0.001,

@@ -1,7 +1,7 @@
 {
   "run_name": "run_A",
   "step": 5000,
-  "checkpoint": "/scratch/as21154/moe/ckpt/run_A/ckpt.pt",
+  "checkpoint": "ckpt/run_A/ckpt.pt",
   "balance": "none",
   "scope": "global",
   "aux_coef": 0.0,

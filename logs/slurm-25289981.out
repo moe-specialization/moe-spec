@@ -3,12 +3,12 @@ NVIDIA A100-SXM4-80GB, 81920 MiB
 ================ phase 0 ================
 >>> evaluating dense -> results/final
 
-=== dense (/scratch/as21154/moe/ckpt/dense/ckpt.pt) | dense ===
+=== dense (ckpt/dense/ckpt.pt) | dense ===
   loss   | stories 2.3034 | code 2.2015 | math 4.3889
   saved results/final/dense.json
 >>> evaluating run_A -> results/final
 
-=== run_A (/scratch/as21154/moe/ckpt/run_A/ckpt.pt) | MoE ===
+=== run_A (ckpt/run_A/ckpt.pt) | MoE ===
   loss   | stories 2.1997 | code 2.1294 | math 4.2956
   purity 0.504 | util 0.863 | nmi 0.103
   purity per layer: 0.473 0.549 0.536 0.540 0.430 0.497
@@ -22,7 +22,7 @@ NVIDIA A100-SXM4-80GB, 81920 MiB
   saved results/final/run_A.json
 >>> evaluating run_B -> results/final
 
-=== run_B (/scratch/as21154/moe/ckpt/run_B/ckpt.pt) | MoE ===
+=== run_B (ckpt/run_B/ckpt.pt) | MoE ===
   loss   | stories 2.2027 | code 2.1478 | math 4.3155
   purity 0.362 | util 0.999 | nmi 0.003
   purity per layer: 0.373 0.357 0.365 0.350 0.359 0.367
@@ -36,7 +36,7 @@ NVIDIA A100-SXM4-80GB, 81920 MiB
   saved results/final/run_B.json
 >>> evaluating run_D -> results/final
 
-=== run_D (/scratch/as21154/moe/ckpt/run_D/ckpt.pt) | MoE ===
+=== run_D (ckpt/run_D/ckpt.pt) | MoE ===
   loss   | stories 2.1936 | code 2.1306 | math 4.2894
   purity 0.542 | util 0.999 | nmi 0.151
   purity per layer: 0.496 0.518 0.563 0.549 0.461 0.663
@@ -50,7 +50,7 @@ NVIDIA A100-SXM4-80GB, 81920 MiB
   saved results/final/run_D.json
 >>> evaluating run_F -> results/final
 
-=== run_F (/scratch/as21154/moe/ckpt/run_F/ckpt.pt) | MoE ===
+=== run_F (ckpt/run_F/ckpt.pt) | MoE ===
   loss   | stories 2.1869 | code 2.1216 | math 4.2854
   purity 0.551 | util 1.000 | nmi 0.169
   purity per layer: 0.516 0.542 0.519 0.564 0.435 0.731
@@ -66,19 +66,19 @@ wrote untrained_s0
 wrote untrained_s1
 wrote untrained_s2
 
-=== untrained_s0 (/scratch/as21154/moe/ckpt/untrained/untrained_s0/ckpt.pt) | MoE ===
+=== untrained_s0 (ckpt/untrained/untrained_s0/ckpt.pt) | MoE ===
   loss   | stories 10.8464 | code 10.4853 | math 10.8516
   purity 0.390 | util 0.980 | nmi 0.014
   purity per layer: 0.393 0.368 0.382 0.395 0.382 0.419
   saved results/untrained/untrained_s0.json
 
-=== untrained_s1 (/scratch/as21154/moe/ckpt/untrained/untrained_s1/ckpt.pt) | MoE ===
+=== untrained_s1 (ckpt/untrained/untrained_s1/ckpt.pt) | MoE ===
   loss   | stories 10.8722 | code 10.6042 | math 10.8532
   purity 0.391 | util 0.981 | nmi 0.013
   purity per layer: 0.394 0.383 0.382 0.400 0.386 0.400
   saved results/untrained/untrained_s1.json
 
-=== untrained_s2 (/scratch/as21154/moe/ckpt/untrained/untrained_s2/ckpt.pt) | MoE ===
+=== untrained_s2 (ckpt/untrained/untrained_s2/ckpt.pt) | MoE ===
   loss   | stories 10.8662 | code 10.4533 | math 10.8499
   purity 0.385 | util 0.981 | nmi 0.013
   purity per layer: 0.384 0.365 0.382 0.402 0.394 0.381

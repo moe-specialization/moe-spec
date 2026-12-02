@@ -1,7 +1,7 @@
 {
   "run_name": "dense_s1338",
   "step": 5000,
-  "checkpoint": "/scratch/as21154/moe/ckpt/dense_s1338/ckpt.pt",
+  "checkpoint": "ckpt/dense_s1338/ckpt.pt",
   "balance": "dense",
   "scope": null,
   "aux_coef": null,

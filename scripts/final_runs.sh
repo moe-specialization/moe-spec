@@ -34,9 +34,12 @@ mkdir -p "$RES" "$CTRL" "$UNTRAINED" logs
 if ! grep -qE '^expert_hidden: *2048' configs/dense.yaml; then
   echo "ERROR: configs/dense.yaml is not the compute-matched dense model (2048). git pull first."; exit 1
 fi
-for d in stories code math; do for s in train test; do
-  [[ -f "$DATA/${d}_${s}.bin" ]] || { echo "ERROR: missing $DATA/${d}_${s}.bin (set DATA=...)"; exit 1; }
-done; done
+# The data files are only needed for training and evaluation, not for `figs`
+if [[ " $* " != " figs " ]]; then
+  for d in stories code math; do for s in train test; do
+    [[ -f "$DATA/${d}_${s}.bin" ]] || { echo "ERROR: missing $DATA/${d}_${s}.bin (set DATA=...)"; exit 1; }
+  done; done
+fi
 
 train() {   # train <run_name> <config> [--key value ...]
   local name=$1 cfg=$2; shift 2

@@ -1,5 +1,5 @@
 
-=== run_E_s1339 (/scratch/as21154/moe/ckpt/run_E_s1339/ckpt.pt) | MoE ===
+=== run_E_s1339 (ckpt/run_E_s1339/ckpt.pt) | MoE ===
   loss   | stories 2.1928 | code 2.1031 | math 4.2597
   purity 0.522 | util 1.000 | nmi 0.132
   purity per layer: 0.546 0.512 0.543 0.404 0.608 0.518

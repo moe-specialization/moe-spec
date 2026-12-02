@@ -1,5 +1,5 @@
 
-=== ctrl_B (/scratch/as21154/moe/ckpt/ctrl_B/ckpt.pt) | MoE ===
+=== ctrl_B (ckpt/ctrl_B/ckpt.pt) | MoE ===
   loss   | wiki0 4.2996 | wiki1 4.2811 | wiki2 4.2706
   purity 0.335 | util 0.999 | nmi 0.000
   purity per layer: 0.335 0.335 0.336 0.335 0.336 0.335

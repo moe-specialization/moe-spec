@@ -126,7 +126,7 @@ step  1210 | loss 3.6191 | aux 0.6010 | lr 5.43e-04 | 240.9k tok/s | util 0.999 
 step  1220 | loss 3.7143 | aux 0.6035 | lr 5.42e-04 | 241.0k tok/s | util 0.999 (min 0.998)
 step  1230 | loss 3.6365 | aux 0.6017 | lr 5.41e-04 | 241.1k tok/s | util 0.999 (min 0.997)
 step  1240 | loss 3.6918 | aux 0.6019 | lr 5.40e-04 | 241.3k tok/s | util 0.999 (min 0.998)
-  saved /scratch/as21154/moe/ckpt/run_E/ckpt_step1250.pt
+  saved ckpt/run_E/ckpt_step1250.pt
 step  1250 | loss 3.4989 | aux 0.6008 | lr 5.39e-04 | 240.5k tok/s | util 0.999 (min 0.997)
 step  1260 | loss 3.7664 | aux 0.6038 | lr 5.38e-04 | 240.7k tok/s | util 0.998 (min 0.996)
 step  1270 | loss 3.5028 | aux 0.6017 | lr 5.36e-04 | 240.8k tok/s | util 0.998 (min 0.998)
@@ -254,7 +254,7 @@ step  2460 | loss 3.3114 | aux 0.6016 | lr 3.55e-04 | 242.5k tok/s | util 0.999 
 step  2470 | loss 3.0761 | aux 0.6013 | lr 3.53e-04 | 242.6k tok/s | util 0.999 (min 0.998)
 step  2480 | loss 3.1017 | aux 0.6007 | lr 3.51e-04 | 242.6k tok/s | util 0.999 (min 0.997)
 step  2490 | loss 2.9795 | aux 0.6017 | lr 3.49e-04 | 242.6k tok/s | util 0.999 (min 0.999)
-  saved /scratch/as21154/moe/ckpt/run_E/ckpt_step2500.pt
+  saved ckpt/run_E/ckpt_step2500.pt
 step  2500 | loss 3.1426 | aux 0.6015 | lr 3.48e-04 | 242.3k tok/s | util 0.999 (min 0.999)
   eval | stories 2.4519 | code 2.4223 | math 4.6923 | mean 3.1888
 step  2510 | loss 3.1641 | aux 0.6007 | lr 3.46e-04 | 239.9k tok/s | util 0.999 (min 0.998)
@@ -383,7 +383,7 @@ step  3710 | loss 2.7387 | aux 0.6012 | lr 1.51e-04 | 241.2k tok/s | util 0.999 
 step  3720 | loss 2.8676 | aux 0.6007 | lr 1.49e-04 | 241.2k tok/s | util 0.999 (min 0.998)
 step  3730 | loss 2.8160 | aux 0.6010 | lr 1.48e-04 | 241.3k tok/s | util 1.000 (min 0.999)
 step  3740 | loss 3.1224 | aux 0.6017 | lr 1.47e-04 | 241.3k tok/s | util 0.999 (min 0.998)
-  saved /scratch/as21154/moe/ckpt/run_E/ckpt_step3750.pt
+  saved ckpt/run_E/ckpt_step3750.pt
 step  3750 | loss 2.6912 | aux 0.6010 | lr 1.45e-04 | 241.1k tok/s | util 0.999 (min 0.999)
 step  3760 | loss 2.7682 | aux 0.6011 | lr 1.44e-04 | 241.1k tok/s | util 0.999 (min 0.999)
 step  3770 | loss 3.0918 | aux 0.6008 | lr 1.43e-04 | 241.2k tok/s | util 0.999 (min 0.999)
@@ -513,7 +513,7 @@ step  4980 | loss 3.0388 | aux 0.6001 | lr 6.00e-05 | 241.6k tok/s | util 0.999 
 step  4990 | loss 2.8671 | aux 0.6005 | lr 6.00e-05 | 241.6k tok/s | util 0.999 (min 0.998)
   eval | stories 2.1899 | code 2.1113 | math 4.3026 | mean 2.8679
 Training done in 4.3 min
-Saved checkpoint to /scratch/as21154/moe/ckpt/run_E/ckpt.pt
+Saved checkpoint to ckpt/run_E/ckpt.pt
 
 Sample text:
 

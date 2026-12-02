@@ -1,6 +1,13 @@
 # Do MoE Experts Specialize Under Load Balancing?
 Investigation & Iteration Checkpoint, November 11, 2026
 
+> **Superseded.** This is the Nov 11 checkpoint, based on one seed per run. The final
+> results (2 to 3 seeds per setting, the strength sweep and the WikiText control) are in
+> `results/final/` and `results/control/`, and they change some conclusions here. In
+> particular, the per-layer pattern in 4.7 and H2 (last layer most specialized, layer 5
+> least) does not hold across seeds: which layer specializes most depends on the seed.
+> The loss pattern in 3.2 also falls within seed-to-seed variation.
+
 Achyuthan Sivasankar, Archi Patel, Ashik M John
 
 Code: github.com/moe-specialization/moe-spec (private; we can add the teaching team)

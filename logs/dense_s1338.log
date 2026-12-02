@@ -126,7 +126,7 @@ step  1210 | loss 3.7166 | aux 0.0000 | lr 5.43e-04 | 469.9k tok/s
 step  1220 | loss 3.6392 | aux 0.0000 | lr 5.42e-04 | 470.1k tok/s
 step  1230 | loss 3.7668 | aux 0.0000 | lr 5.41e-04 | 470.2k tok/s
 step  1240 | loss 3.7198 | aux 0.0000 | lr 5.40e-04 | 470.4k tok/s
-  saved /scratch/as21154/moe/ckpt/dense_s1338/ckpt_step1250.pt
+  saved ckpt/dense_s1338/ckpt_step1250.pt
 step  1250 | loss 3.6774 | aux 0.0000 | lr 5.39e-04 | 467.8k tok/s
 step  1260 | loss 3.8575 | aux 0.0000 | lr 5.38e-04 | 468.7k tok/s
 step  1270 | loss 3.4139 | aux 0.0000 | lr 5.36e-04 | 468.9k tok/s
@@ -254,7 +254,7 @@ step  2460 | loss 3.2587 | aux 0.0000 | lr 3.55e-04 | 471.4k tok/s
 step  2470 | loss 3.3506 | aux 0.0000 | lr 3.53e-04 | 471.4k tok/s
 step  2480 | loss 3.1885 | aux 0.0000 | lr 3.51e-04 | 471.5k tok/s
 step  2490 | loss 3.3704 | aux 0.0000 | lr 3.49e-04 | 471.6k tok/s
-  saved /scratch/as21154/moe/ckpt/dense_s1338/ckpt_step2500.pt
+  saved ckpt/dense_s1338/ckpt_step2500.pt
 step  2500 | loss 3.0703 | aux 0.0000 | lr 3.48e-04 | 470.4k tok/s
   eval | stories 2.5484 | code 2.5337 | math 4.8269 | mean 3.3030
 step  2510 | loss 3.1314 | aux 0.0000 | lr 3.46e-04 | 467.5k tok/s
@@ -383,7 +383,7 @@ step  3710 | loss 3.1419 | aux 0.0000 | lr 1.51e-04 | 469.6k tok/s
 step  3720 | loss 3.0724 | aux 0.0000 | lr 1.49e-04 | 469.7k tok/s
 step  3730 | loss 2.8783 | aux 0.0000 | lr 1.48e-04 | 469.7k tok/s
 step  3740 | loss 3.0855 | aux 0.0000 | lr 1.47e-04 | 469.8k tok/s
-  saved /scratch/as21154/moe/ckpt/dense_s1338/ckpt_step3750.pt
+  saved ckpt/dense_s1338/ckpt_step3750.pt
 step  3750 | loss 3.0774 | aux 0.0000 | lr 1.45e-04 | 468.9k tok/s
 step  3760 | loss 3.0351 | aux 0.0000 | lr 1.44e-04 | 469.3k tok/s
 step  3770 | loss 2.9569 | aux 0.0000 | lr 1.43e-04 | 469.3k tok/s
@@ -513,7 +513,7 @@ step  4980 | loss 3.0302 | aux 0.0000 | lr 6.00e-05 | 470.6k tok/s
 step  4990 | loss 2.7778 | aux 0.0000 | lr 6.00e-05 | 470.6k tok/s
   eval | stories 2.2878 | code 2.1917 | math 4.3982 | mean 2.9592
 Training done in 2.2 min
-Saved checkpoint to /scratch/as21154/moe/ckpt/dense_s1338/ckpt.pt
+Saved checkpoint to ckpt/dense_s1338/ckpt.pt
 
 Sample text:
 
